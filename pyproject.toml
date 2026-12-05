@@ -1,0 +1,28 @@
+[project]
+name = "rag-dsp2"
+version = "0.1.0"
+description = "DSP2 RAG"
+readme = "README.md"
+authors = [
+    { name = "Berlimioz", email = "berlimioz@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.1",
+    "pydantic>=2.14.4",
+    "uvicorn>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff.lint]
+extend-select = ["E501", "FAST001"]
