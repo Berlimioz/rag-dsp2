@@ -26,4 +26,4 @@ dev = [
 ]
 
 [tool.ruff.lint]
-extend-select = ["E501", "FAST001"]
+extend-select = ["FAST001"]
