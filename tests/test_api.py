@@ -6,7 +6,7 @@ Lancer : uv run pytest -q
 import pytest
 from fastapi.testclient import TestClient
 
-from rag_dsp2.api import app
+from rag_dsp2.main import app
 
 
 # --- Fixture : l'équivalent d'un `let` RSpec. --------------------------------
@@ -17,6 +17,7 @@ from rag_dsp2.api import app
 def client() -> TestClient:
     return TestClient(app)
 
+post_document_path = "/v1/documents"
 
 # Un document valide, réutilisé par tous les tests. Les cas invalides partent
 # de celui-ci et ne remplacent qu'un seul champ.
@@ -43,7 +44,7 @@ def test_post_valid_document(client):
 
     Indice : `assert "text" not in response.json()`.
     """
-    response = client.post("/documents", json=VALID_DOCUMENT)
+    response = client.post(post_document_path, json=VALID_DOCUMENT)
     assert response.status_code == 201
     assert "text" not in response.json()
     assert response.json()["title"] == VALID_DOCUMENT["title"]
@@ -57,7 +58,7 @@ def test_post_valid_document(client):
     ],
 )
 def test_invalid_field_is_rejected(client, field, value, expected_type):
-    response = client.post("/documents", json={**VALID_DOCUMENT, field: value})
+    response = client.post(post_document_path, json={**VALID_DOCUMENT, field: value})
     content = response.json()
     assert response.status_code == 422
     assert content["detail"][0]["type"] == expected_type
@@ -71,5 +72,5 @@ def test_publication_date_est_facultative(client):
     `{k: v for k, v in VALID_DOCUMENT.items() if k != "publication_date"}`
     """
     docin = {k: v for k, v in VALID_DOCUMENT.items() if k != "publication_date"}
-    response = client.post("/documents", json=docin)
+    response = client.post(post_document_path, json=docin)
     assert response.status_code == 201
