@@ -3,6 +3,8 @@ name = "rag-dsp2"
 version = "0.1.0"
 description = "DSP2 RAG"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Berlimioz", email = "berlimioz@gmail.com" }
 ]
