@@ -1,6 +1,8 @@
 services:
   api:
     build: .
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:?ANTHROPIC_API_KEY is required}
     ports:
       - "8001:8000"
     depends_on:
