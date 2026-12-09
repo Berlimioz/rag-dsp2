@@ -1,0 +1,36 @@
+name: CI
+
+# Deliberately NOT on every branch: only what lands on master, and what asks to.
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+# A second push on the same branch cancels the run still going on the first one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true          # caches the uv download cache between runs
+          cache-dependency-glob: uv.lock
+
+      # No python-version here on purpose: `.python-version` already pins 3.12,
+      # and uv installs that interpreter itself. One source of truth.
+      - name: Install dependencies
+        run: uv sync --locked          # --locked = fail if uv.lock drifted from pyproject.toml
+
+      - name: Lint
+        run: uv run ruff check         # `ruff format --check` is NOT run here, see README
+
+      - name: Tests
+        run: uv run pytest -q
