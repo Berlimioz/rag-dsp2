@@ -9,6 +9,7 @@ class Settings(BaseSettings):
 
     anthropic_api_key: SecretStr
     extraction_model: str = "claude-opus-5-5"
+    extraction_max_tokens: int = 1000
     llm_timeout_seconds: float = 20.0
     llm_max_retries: int = 1
 

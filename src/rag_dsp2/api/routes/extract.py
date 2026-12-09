@@ -1,35 +1,17 @@
-from datetime import date
-from typing import Annotated
+from fastapi import APIRouter, HTTPException
 
-from fastapi import APIRouter
-from pydantic import BaseModel, Decimal, Field, PositiveInt
+from rag_dsp2.api.deps import LLMClientDep, SettingsDep
+from rag_dsp2.schemas.transfer import ExtractIn, ExtractResult
+from rag_dsp2.services.errors import LLMError
+from rag_dsp2.services.extraction import extract_transfer
 
 router = APIRouter(tags=["extract"])
 
-class TransferOrder(BaseModel):
-    beneficiary: str
-    iban: Annotated[str, Field(pattern=r"^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}$")]
-    amount: Decimal
-    due_date: date | None = None
-    valid: bool
-    invalid_reason: str | None = None
+@router.post("/extract", status_code=200)
+async def extract(input: ExtractIn, client: LLMClientDep, settings: SettingsDep) -> ExtractResult:
+    try:
+        result = await extract_transfer(input=input, client=client, settings=settings)
+    except LLMError as err:
+        raise HTTPException(**err.http_exception_params())
 
-class ExtractError(BaseModel):
-    code: Annotated[str, Field(pattern=r"^[A-Z0-9]{3}$")]
-    messages: str
-
-class RequestUsage(BaseModel):
-    input_tokens: PositiveInt
-    output_tokens: PositiveInt
-    cache_creation_input_tokens: PositiveInt
-    cache_read_input_tokens: PositiveInt
-    model: str
-    ttl: str
-
-class ExtractUsage(BaseModel):
-    calls: list
-
-class ExtractResult(BaseModel):
-    transfer_order: TransferOrder | None
-    error: ExtractError | None
-    usage: ExtractUsage | None
+    return result
