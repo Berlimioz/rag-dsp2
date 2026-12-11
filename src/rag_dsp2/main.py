@@ -14,6 +14,7 @@ async def lifespan(app: FastAPI):
         app.state.llm_client = client
         yield
 
+
 app = FastAPI(title="API DSP2", version="0.0.1", lifespan=lifespan)
 app.include_router(health.router)
 app.include_router(api_router)

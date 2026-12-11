@@ -17,6 +17,7 @@ from rag_dsp2.main import app
 def client() -> TestClient:
     return TestClient(app)
 
+
 post_document_path = "/v1/documents"
 
 # Un document valide, réutilisé par tous les tests. Les cas invalides partent

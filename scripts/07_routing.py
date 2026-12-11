@@ -57,8 +57,10 @@ returned earlier, even when that result was a transfer.
 A message that merely reacts to a previous extraction (for example "not enough money then", \
 "why the same answer?", "I don't understand") is small_talk, never extract_transfer."""
 
-COMPLIANCE_SYSTEM_PROMPT = f"{BASE_SYSTEM_PROMPT} - expert conformité DSP2 s'adressant à un ingénieur fintech senior" \
-                                       "; réponses concises."
+COMPLIANCE_SYSTEM_PROMPT = (
+    f"{BASE_SYSTEM_PROMPT} - expert conformité DSP2 s'adressant à un ingénieur fintech senior"
+    "; réponses concises."
+)
 
 # ------- My first level variables ------
 
@@ -66,26 +68,33 @@ client = anthropic.Anthropic()
 
 # ------- My fake data functions ------
 
+
 def get_account_balance(iban: str) -> Decimal:
     return {
-        "FR7630006000011234567890189": Decimal('45.56'),
-        "FR0730004012340001234567843": Decimal('9000.35'),
-        "FR7612548029981234567890161": Decimal('400.3'),
-        "FR2030027175330001234567845": Decimal('9003764.95')
+        "FR7630006000011234567890189": Decimal("45.56"),
+        "FR0730004012340001234567843": Decimal("9000.35"),
+        "FR7612548029981234567890161": Decimal("400.3"),
+        "FR2030027175330001234567845": Decimal("9003764.95"),
     }[iban]
 
+
 # ------- My Errors --------
+
 
 class InvalidRoutingResponse(Exception):
     pass
 
+
 class InvalidToolBlocksResponse(Exception):
     pass
 
+
 # ------- My models --------
+
 
 class EmptyInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
 
 class BasicOrderTransfer(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -95,6 +104,7 @@ class BasicOrderTransfer(BaseModel):
     amount: Annotated[str, Field(pattern=r"^[0-9]+(?:\.[0-9]{1,2})?$")]
     due_date: date | None = None
 
+
 class OrderTransfer(BaseModel):
     beneficiary: str
     iban: Annotated[str, Field(pattern=r"^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}$")]
@@ -103,6 +113,7 @@ class OrderTransfer(BaseModel):
     valid: bool
     invalid_reason: str | None = None
 
+
 class ToolResult(BaseModel):
     content: str | None = None
     prefix: str | None = None
@@ -110,54 +121,75 @@ class ToolResult(BaseModel):
 
     def to_s(self):
         my_str = ""
-        if(self.color is not None): my_str += self.color
-        if(self.prefix is not None): my_str += f"[{self.prefix}] "
-        if(self.color is not None): my_str += RESET
-        if(self.content is not None): my_str += self.content
+        if self.color is not None:
+            my_str += self.color
+        if self.prefix is not None:
+            my_str += f"[{self.prefix}] "
+        if self.color is not None:
+            my_str += RESET
+        if self.content is not None:
+            my_str += self.content
         return my_str
+
 
 # ------- My Claude default's configuration --------
 
 routing_tools = [
-    {'name': 'extract_transfer', 'description': 'extract an order transfer\'s details. Use only when the user\'s last message contains a new request of transfer extraction. Do not use for a comment or a question about a previous extraction.', 'input_schema': BasicOrderTransfer.model_json_schema(), 'strict': True},
-    {'name': 'compliance_question', 'description': 'handle questions specific to DSP2 compliance subjects', 'input_schema': EmptyInput.model_json_schema()},
-    {'name': 'small_talk', 'description': 'any subject other than a specific order transfer or DSP2 compliance. Includes use for followup comments, greetings and questions about previous answers.', 'input_schema': EmptyInput.model_json_schema(), 'strict': True}
+    {
+        "name": "extract_transfer",
+        "description": "extract an order transfer's details. Use only when the user's last message contains a new request of transfer extraction. Do not use for a comment or a question about a previous extraction.",
+        "input_schema": BasicOrderTransfer.model_json_schema(),
+        "strict": True,
+    },
+    {
+        "name": "compliance_question",
+        "description": "handle questions specific to DSP2 compliance subjects",
+        "input_schema": EmptyInput.model_json_schema(),
+    },
+    {
+        "name": "small_talk",
+        "description": "any subject other than a specific order transfer or DSP2 compliance. Includes use for followup comments, greetings and questions about previous answers.",
+        "input_schema": EmptyInput.model_json_schema(),
+        "strict": True,
+    },
 ]
 default_route_claude_params = {
-    'max_tokens': 4000,
-    'model': 'claude-haiku-5-5',
-    'system': ROUTER_SYSTEM_PROMPT,
-    'tools': routing_tools,
-    'thinking': {'type': 'disabled'},
-    'tool_choice': {'type': 'any'} # force to choose a tool
+    "max_tokens": 4000,
+    "model": "claude-haiku-5-5",
+    "system": ROUTER_SYSTEM_PROMPT,
+    "tools": routing_tools,
+    "thinking": {"type": "disabled"},
+    "tool_choice": {"type": "any"},  # force to choose a tool
 }
 
 default_compliance_claude_params = {
-    'max_tokens': 4000,
-    'model': 'claude-opus-5-5',
-    'cache_control': {'type': 'ephemeral'},
-    'system': COMPLIANCE_SYSTEM_PROMPT
+    "max_tokens": 4000,
+    "model": "claude-opus-5-5",
+    "cache_control": {"type": "ephemeral"},
+    "system": COMPLIANCE_SYSTEM_PROMPT,
 }
 
 default_small_talk_claude_params = {
-    'max_tokens': 4000,
-    'model': 'claude-sonnet-5-5',
-    'system': BASE_SYSTEM_PROMPT
+    "max_tokens": 4000,
+    "model": "claude-sonnet-5-5",
+    "system": BASE_SYSTEM_PROMPT,
 }
+
 
 # This function logs usages of a response
 def add_usage_from_response_to(response, logs):
-    logs.append({**response_usage(response), 'model': response.model})
+    logs.append({**response_usage(response), "model": response.model})
+
 
 # This function asks claude via create, appends response content to messages and return response
 def create_claude_response(messages, params):
     cleaned_params = {k: v for k, v in params.items() if v is not None}
     response = client.messages.create(
-            **cleaned_params,
-            messages=claude_messages(messages)
-        )
+        **cleaned_params, messages=claude_messages(messages)
+    )
     add_usage_from_response_to(response, usage_logs)
     return response
+
 
 def extract_transfer(input):
     result = ToolResult()
@@ -169,71 +201,87 @@ def extract_transfer(input):
         result.content = f"invalid input {input} - error: {err}"
     else:
         transfer_params = dict(input)
-        transfer_params['valid'] = True
-        if(Decimal(basic_transfer.amount) > (balance_amount:=get_account_balance(basic_transfer.iban))):
-            transfer_params['valid'] = False
-            transfer_params['invalid_reason'] = f"Solde insuffisant ({balance_amount})"
+        transfer_params["valid"] = True
+        if Decimal(basic_transfer.amount) > (
+            balance_amount := get_account_balance(basic_transfer.iban)
+        ):
+            transfer_params["valid"] = False
+            transfer_params["invalid_reason"] = f"Solde insuffisant ({balance_amount})"
         try:
             result.color = ORANGE
             result.prefix = "transfer extraction"
-            result.content = OrderTransfer.model_validate(transfer_params).model_dump_json()
+            result.content = OrderTransfer.model_validate(
+                transfer_params
+            ).model_dump_json()
         except ValidationError as err:
             result.prefix = "extract_transfer ERROR"
             result.color = ROUGE
             result.content = f"invalid transfer_params {transfer_params} - error: {err}"
     return result
 
+
 def run_answer_tool(tool_use, messages):
     params = {}
     result = ToolResult()
     match tool_use.name:
-        case 'compliance_question':
+        case "compliance_question":
             result.prefix = "Réponse conformité DSP2"
             result.color = BLEU
-            params = {**default_compliance_claude_params, 'output_config': {'effort': 'medium'}}
-        case 'small_talk':
+            params = {
+                **default_compliance_claude_params,
+                "output_config": {"effort": "medium"},
+            }
+        case "small_talk":
             result.prefix = "Réponse small talk"
             result.color = VERT
             params = default_small_talk_claude_params
     result.content = ask_for_single_answer(messages, params)
     return result
 
+
 def ask_for_single_answer(messages, params):
     response = create_claude_response(messages, params)
     return extract_text_response_content(response)
 
+
 def run_tool_use(tool_use, messages):
     tool_use_result = None
     match tool_use.name:
-        case 'extract_transfer':
+        case "extract_transfer":
             tool_use_result = extract_transfer(tool_use.input)
         case _:
             tool_use_result = run_answer_tool(tool_use, messages)
     return tool_use_result
 
+
 # This function determines which route is targeted
 def tool_route(response):
-    tool_blocks = [b for b in response.content if b.type == 'tool_use']
-    if(len(tool_blocks) != 1):
+    tool_blocks = [b for b in response.content if b.type == "tool_use"]
+    if len(tool_blocks) != 1:
         raise InvalidToolBlocksResponse
 
     tool_use = tool_blocks[0]
     return tool_use
 
+
 # This function handles routing of last prompt toward the right tool
 def ask_claude_routing(messages, params=default_route_claude_params):
     response = create_claude_response(messages, params)
-    if(response.stop_reason != 'tool_use'):
+    if response.stop_reason != "tool_use":
         raise InvalidRoutingResponse
 
     return response
 
+
 def ask_claude(messages: list) -> ToolResult:
     response = ask_claude_routing(messages)
     tool_use = tool_route(response)
-    print(f"{VERT}tool_use.name : '{tool_use.name}' - tool_use.input : '{tool_use.input}'{RESET}")
+    print(
+        f"{VERT}tool_use.name : '{tool_use.name}' - tool_use.input : '{tool_use.input}'{RESET}"
+    )
     tool_result = run_tool_use(tool_use, messages)
     return tool_result
+
 
 # ----- Execution part -----
 
@@ -241,23 +289,27 @@ usage_logs = []
 messages = []
 
 try:
-    while((user_msg:=input("> ")) != 'quit'):
-        if(user_msg == 'print_usage'):
+    while (user_msg := input("> ")) != "quit":
+        if user_msg == "print_usage":
             print_usage_logs_summary(usage_logs)
         else:
-            messages.append({'role': 'user', 'content': user_msg})
+            messages.append({"role": "user", "content": user_msg})
             try:
                 result = ask_claude(messages)
-                messages.append({'role': 'assistant', 'content': result.content})
+                messages.append({"role": "assistant", "content": result.content})
             except InvalidRoutingResponse:
-                print(f"{ROUGE}Une erreur est survenue lors du routing nécessaire à votre réponse. Merci de ré-essayer.{RESET}")
+                print(
+                    f"{ROUGE}Une erreur est survenue lors du routing nécessaire à votre réponse. Merci de ré-essayer.{RESET}"
+                )
             except InvalidToolBlocksResponse:
-                print(f"{ROUGE}Une erreur est survenue lors du traitement du premier niveau de réponse nécessaire à votre réponse. Merci de ré-essayer.{RESET}")
+                print(
+                    f"{ROUGE}Une erreur est survenue lors du traitement du premier niveau de réponse nécessaire à votre réponse. Merci de ré-essayer.{RESET}"
+                )
             else:
                 print(f"{BLEU}<assistant> : {result.to_s()}{RESET}")
 except KeyboardInterrupt:
     print(f"{ROUGE}Vous avez interrompu la session{RESET}")
-except Exception as err: # noqa: BLE001
+except Exception as err:  # noqa: BLE001
     error_trace = traceback.format_exc()
     print(f"{ROUGE}[ERROR] {err}\n{GRIS}{error_trace}{RESET}")
 finally:
