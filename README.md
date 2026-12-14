@@ -54,6 +54,62 @@ surfacing as an opaque `500`:
 | `APIConnectionError` | `502` |
 | `InternalServerError` (so `OverloadedError` / 529 too) | `502` |
 
+## The corpus
+
+The corpus is the two acts themselves, in French, straight from EUR-Lex:
+
+| CELEX | Act | Cited as |
+|---|---|---|
+| `32015L2366` | Directive (UE) 2015/2366 — the DSP2 itself | `DSP2` |
+| `32018R0389` | Delegated regulation (UE) 2018/389 — strong customer authentication | `RTS-SCA` |
+
+```
+uv run python scripts/fetch_corpus.py      # downloads both into data/corpus/
+uv run python scripts/parse_corpus.py      # prints what the parse found
+```
+
+`data/` is gitignored: the corpus is public and re-downloadable, so it stays out
+of the repository.
+
+### What the parse produces
+
+EUR-Lex serves XHTML whose `id` attributes mirror the legal structure, so the
+parse can follow the act rather than guess at it. One `CorpusUnit`
+(`schemas/corpus.py`) comes out per **article**, **recital** and **annex**,
+carrying what a citation needs: a stable reference (`DSP2-art-97`), the heading,
+and the breadcrumb of titles, chapters and sections it sits under.
+
+| | recitals | articles | annexes | characters |
+|---|---|---|---|---|
+| DSP2 | 113 | 117 | 2 | 332 637 |
+| RTS-SCA | 30 | 38 | 1 | 80 832 |
+
+Articles are kept whole and **not** split here: the median article is ~1 300
+characters, so most of them already fit in one chunk, and the chunker only has a
+long tail to deal with (article 4, the definitions, is 12 000).
+
+### What the parse undoes
+
+The Official Journal converter is a typesetter, not a semantic encoder, and two
+of its habits would poison the embeddings:
+
+- **Legal lists are borderless tables** — one `<table>` per item, the leading
+  cells holding the marker. They are rendered back as `a) ...` text, nested
+  lists indented. A real data table is the one carrying `class="oj-table"`; that
+  class is the only reliable way to tell the two apart.
+- **Footnote callouts and superscripts sit inline** — `(28)` anchors are dropped
+  (they point at a bibliography, never at an answer), and
+  `n<span class="oj-super">o</span> 1093/2010` is glued back into `n° 1093/2010`
+  instead of coming out as `n o 1093/2010`.
+
+No-break spaces and curly apostrophes are normalised too, the latter because
+Postgres' `french` text-search configuration only strips the ASCII one — and
+the directive and the regulation do not use the same apostrophe.
+
+`tests/test_ingestion.py` pins both layers: a committed miniature of the real
+markup (`tests/fixtures/mini_act.xhtml`) for the rules, and the downloaded
+corpus — skipped when absent — for the counts above.
+
 ## Stack
 
 **In use today:** FastAPI, Pydantic and pydantic-settings, the Anthropic Python
@@ -122,6 +178,8 @@ formatter-clean yet, so adding it would turn CI red on style alone.
 src/rag_dsp2/
   api/        routers, routes and dependency aliases
   core/       settings, validated at startup
+  db/         SQLAlchemy models and session
+  ingestion/  the corpus parser — XHTML in, citable units out
   llm/        Anthropic client and cost table
   schemas/    Pydantic models — the API contract
   services/   business logic and error translation
