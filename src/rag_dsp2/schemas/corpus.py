@@ -38,8 +38,8 @@ class ActMetadata(BaseModel):
 
 
 class CorpusUnit(BaseModel):
-    celex: str
-    short_name: str
+    celex: str  # source file reference
+    short_name: str  # source file short name
     reference: str  # stable id, e.g. "DSP2-art-5" — what an answer cites
     kind: UnitKind
     number: str  # as the act numbers it: "5", "12", "I"
