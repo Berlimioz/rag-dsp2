@@ -8,7 +8,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     anthropic_api_key: SecretStr
+    voyage_api_key: SecretStr
     database_url: str
+    voyage_embedding_model: str = "voyage-4"
     extraction_model: str = "claude-opus-5-5"
     extraction_max_tokens: int = 1000
     chat_model: str = "claude-sonnet-5"

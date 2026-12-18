@@ -15,10 +15,12 @@ dependencies = [
     "bs4>=0.0.2",
     "fastapi>=0.165.1",
     "lxml>=6.2.1",
+    "pgvector>=0.5.1",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
     "sqlalchemy[asyncio]>=2.1.10",
     "uvicorn>=0.55.0",
+    "voyageai>=0.6.1",
 ]
 
 [build-system]

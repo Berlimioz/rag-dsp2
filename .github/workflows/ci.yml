@@ -33,6 +33,7 @@ jobs:
     env:
       ANTHROPIC_API_KEY: sk-test-not-a-real-key
       DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/rag_dsp2
+      VOYAGE_API_KEY: pa-test-not-a-real-key
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

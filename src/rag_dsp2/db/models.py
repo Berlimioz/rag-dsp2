@@ -2,7 +2,8 @@ import uuid
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import DateTime, ForeignKey, Numeric, Text, func
+from pgvector.sqlalchemy import VECTOR
+from sqlalchemy import DateTime, ForeignKey, Index, Numeric, Text, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 from rag_dsp2.schemas.usage import RequestUsage
@@ -75,3 +76,28 @@ class Message(Base):
 
     def claude_message_params(self) -> dict:
         return {"role": self.role, "content": self.content}
+
+
+class Chunk(Base):
+    __tablename__ = "chunks"
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+    reference: Mapped[str] = mapped_column(Text, unique=True)
+    embedding: Mapped[list[float]] = mapped_column(VECTOR(1024))
+
+    index: Mapped[int | None]  # position among the unit's chunks, in reading order
+    citation: Mapped[str] = mapped_column(
+        Text
+    )  # the unit's citation line, copied for display
+    text: Mapped[str] = mapped_column(Text)  # the legal text, lead-ins restored
+
+
+Index(
+    "ix_chunks_embedding_hnsw",
+    Chunk.embedding,
+    postgresql_using="hnsw",
+    postgresql_with={"m": 16, "ef_construction": 64},
+    postgresql_ops={"embedding": "vector_cosine_ops"},
+)
