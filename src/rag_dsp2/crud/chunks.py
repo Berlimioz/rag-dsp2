@@ -42,15 +42,25 @@ async def chunk_stats(db_session: AsyncSession) -> list[tuple[int, int]]:
     return list(result.all())
 
 
-def query_chunks_statement(query_vector: list[float], limit: int = 5):
+def query_chunks_statement(
+    query_vector: list[float], limit: int = 5, options: dict | None = None
+):
     distance = DbChunk.embedding.cosine_distance(query_vector)
-    return select(DbChunk, distance.label("distance")).order_by("distance").limit(limit)
+    stmt = select(DbChunk, distance.label("distance"))
+    if options is None:
+        options = {}
+    if options.get("exclude_recital"):
+        stmt = stmt.where(DbChunk.reference.not_like("%-rct-%"))
+    return stmt.order_by("distance").limit(limit)
 
 
 async def query_chunks(
     db_session: AsyncSession,
     query_vector: list[float],
     limit: int = 5,
+    options: dict | None = None,
 ):
-    result = await db_session.execute(query_chunks_statement(query_vector, limit))
+    result = await db_session.execute(
+        query_chunks_statement(query_vector=query_vector, limit=limit, options=options)
+    )
     return list(result.all())

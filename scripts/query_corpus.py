@@ -9,28 +9,38 @@ from rag_dsp2.db.session import LocalSession
 from rag_dsp2.ingestion.embedding import query_embedding
 
 
-async def print_query_plan(db_session: AsyncSession, query_vector: list[float]):
-    stmt = query_chunks_statement(query_vector)
+async def print_query_plan(
+    db_session: AsyncSession, query_vector: list[float], options: dict | None = None
+):
+    stmt = query_chunks_statement(query_vector, options=options)
     print("- print_query_plan START -")
     sql = str(stmt.compile(compile_kwargs={"literal_binds": True}))
     db_plan_result = (await db_session.execute(text("EXPLAIN " + sql))).scalars().all()
-    i = 1 if len(db_plan_result) < 4 else 3
-    print(db_plan_result[i])
+    for line in db_plan_result:
+        print(line[:200])
+
     print("- print_query_plan END -")
 
 
 async def print_query_result(
-    query: str, settings: Settings, session: AsyncSession, disable_seqscan: bool = False
+    query: str,
+    settings: Settings,
+    session: AsyncSession,
+    disable_seqscan: bool = False,
+    options: dict | None = None,
 ):
     query_vector = query_embedding(query=query, settings=settings)
     if disable_seqscan:
         await session.execute(text("SET enable_seqscan = off"))
-    await print_query_plan(db_session=session, query_vector=query_vector)
+    await print_query_plan(
+        db_session=session, query_vector=query_vector, options=options
+    )
 
     result = await query_chunks(
         db_session=session,
         query_vector=query_vector,
         limit=5,
+        options=options,
     )
     if disable_seqscan:
         await session.execute(
@@ -73,6 +83,7 @@ if __name__ == "__main__":
                     settings=get_settings(),
                     session=session,
                     disable_seqscan=True,
+                    options={"exclude_recital": True},
                 )
 
     asyncio.run(main())

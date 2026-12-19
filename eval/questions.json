@@ -1,0 +1,30 @@
+{
+  "corpus": ["32015L2366", "32018R0389"],
+  "note": "Ground truth was read from the chunk text in base, not from memory. `expected` is a list on purpose: a question can have more than one correct passage, and the scorer must accept any of them. `decoys` are references that are plausible but wrong; they are not scored, they are watched.",
+  "questions": [
+    {
+      "id": "q01-contactless-threshold",
+      "question": "Un paiement sans contact de 40 euros en magasin, faut-il une authentification forte ?",
+      "expected": ["RTS-SCA-art-11#0"],
+      "decoys": ["RTS-SCA-art-16#0"],
+      "difficulty": "easy",
+      "note": "Shares vocabulary with its answer ('sans contact', 'authentification forte'). The decoy is the sibling exemption: article 16 caps remote low-value payments at 30 EUR, article 11 caps contactless at 50 EUR. Telling the two apart is the real difficulty here."
+    },
+    {
+      "id": "q02-aisp-refresh-frequency",
+      "question": "Mon agrégateur de comptes peut-il rafraîchir mes soldes toutes les heures sans me redemander de m'authentifier ?",
+      "expected": ["RTS-SCA-art-36#1", "RTS-SCA-art-10#0"],
+      "decoys": ["DSP2-art-67#0", "DSP2-art-33#0"],
+      "difficulty": "hard",
+      "note": "Two correct passages, and this is why `expected` is a list. The question spans frequency and authentication: article 36(5) caps unprompted access at four times per 24 hours, article 10 grants the authentication exemption for account information. Neither 'agrégateur' nor 'rafraîchir' appears anywhere in the corpus."
+    },
+    {
+      "id": "q03-stolen-card-liability",
+      "question": "Combien reste à la charge du client si sa carte est volée et utilisée avant qu'il fasse opposition ?",
+      "expected": ["DSP2-art-74#0"],
+      "decoys": ["RTS-SCA-art-11#0", "DSP2-rct-71#0"],
+      "difficulty": "hard",
+      "note": "No shared vocabulary at all: the article says 'payeur', 'instrument de paiement perdu ou volé', 'jusqu'à concurrence de 50 EUR'; the question says 'client', 'carte', 'opposition'. Two decoys of different kinds: article 11 also contains '50 EUR' (a numeric lure), and recital 71 covers the same topic and even contains the figure, but a recital carries no normative value and must never be cited as the rule."
+    }
+  ]
+}
