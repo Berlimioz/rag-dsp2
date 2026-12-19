@@ -40,3 +40,17 @@ async def chunk_stats(db_session: AsyncSession) -> list[tuple[int, int]]:
     dims = func.vector_dims(DbChunk.embedding)
     result = await db_session.execute(select(func.count(), dims).group_by(dims))
     return list(result.all())
+
+
+def query_chunks_statement(query_vector: list[float], limit: int = 5):
+    distance = DbChunk.embedding.cosine_distance(query_vector)
+    return select(DbChunk, distance.label("distance")).order_by("distance").limit(limit)
+
+
+async def query_chunks(
+    db_session: AsyncSession,
+    query_vector: list[float],
+    limit: int = 5,
+):
+    result = await db_session.execute(query_chunks_statement(query_vector, limit))
+    return list(result.all())

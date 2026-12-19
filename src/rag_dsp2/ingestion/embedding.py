@@ -21,3 +21,10 @@ def embed_documents(texts: list[str], settings: Settings) -> list[list[float]]:
         return documents_embeddings
     else:
         raise EmbeddingError("Invalid embeddings length")
+
+
+def query_embedding(query: str, settings: Settings) -> list[float]:
+    result = voyageai_client().embed(
+        query, model=settings.voyage_embedding_model, input_type="query"
+    )
+    return result.embeddings[0]
