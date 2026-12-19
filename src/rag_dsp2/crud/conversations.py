@@ -58,5 +58,4 @@ async def all_messages(db_session, **params) -> list[Message]:
     if (order_by := params.get("order_by")) is not None:
         stmt = stmt.order_by(order_by)
     result = await db_session.execute(stmt)
-    await db_session.flush()
     return list(result.scalars().all())

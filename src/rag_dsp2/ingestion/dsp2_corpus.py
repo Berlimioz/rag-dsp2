@@ -257,7 +257,9 @@ def _division_crumb(division: Tag) -> str:
     return f"{label} — {heading}" if label and heading else label or heading
 
 
-def _parse_article(div: Tag, metadata: ActMetadata, breadcrumb: list[str]) -> CorpusUnit:
+def _parse_article(
+    div: Tag, metadata: ActMetadata, breadcrumb: list[str]
+) -> CorpusUnit:
     number = ARTICLE_ID.match(div["id"]).group(1)
     label_tag = child_with_class(div, "oj-ti-art")
     heading_tag = child_with_class(div, "eli-title", "div")

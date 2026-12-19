@@ -14,9 +14,8 @@ rewriting one function.
 
 import re
 
-from pydantic import BaseModel
-
-from rag_dsp2.schemas.corpus import CorpusUnit
+from rag_dsp2.schemas.chunk import Chunk
+from rag_dsp2.schemas.corpus import CorpusUnit, ParsedAct
 
 # Budget per chunk. Characters, not tokens: the tokenizer depends on the
 # embedding model, which is not picked yet. ~3.5 to 4 characters per token in
@@ -32,15 +31,6 @@ ITEM = re.compile(r"^([a-z]{1,2}|\d{1,2})\)\s")
 # "i) ", "ii) " — a sub-item, hanging off an item which itself hangs off a
 # paragraph.
 SUB_ITEM = re.compile(r"^[ivx]{1,4}\)\s")
-
-
-class Chunk(BaseModel):
-    """One embeddable, citable piece of a unit."""
-
-    reference: str  # "DSP2-art-5#2" — the unit's reference plus an ordinal
-    index: int  # position among the unit's chunks, in reading order
-    citation: str  # the unit's citation line, copied for display
-    text: str  # the legal text, lead-ins restored
 
 
 def rank(line: str) -> int:
@@ -73,7 +63,9 @@ def lead_ins(lines: list[str]) -> list[list[str]]:
     innermost: dict[int, str] = {}
     for line in lines:
         level = rank(line)
-        chains.append([innermost[above] for above in sorted(innermost) if above < level])
+        chains.append(
+            [innermost[above] for above in sorted(innermost) if above < level]
+        )
         innermost = {above: text for above, text in innermost.items() if above < level}
         innermost[level] = line
     return chains
@@ -135,3 +127,7 @@ def chunk_unit(unit: CorpusUnit, max_chars: int = MAX_CHARS) -> list[Chunk]:
         )
         for index, group in enumerate(groups)
     ]
+
+
+def chunk_act(act: ParsedAct, max_chars: int = MAX_CHARS) -> list[Chunk]:
+    return [c for unit in act.units for c in chunk_unit(unit=unit, max_chars=max_chars)]
