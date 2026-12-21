@@ -41,19 +41,24 @@ async def claude_response(
     if options is None:
         options = {}
     params = {"messages": messages}
-    if (sys := options.get("system")) is not None:
-        params["system"] = sys
-    if (outf := options.get("output_format")) is not None:
-        params["output_format"] = outf
+
+    for opt_key in ["system", "output_format", "max_tokens", "model"]:
+        if (val := options.get(opt_key)) is not None:
+            params[opt_key] = val
+
     async with translated_sdk_errors():
         response = None
         match mode:
             case ClaudeModeEnum.PARSE:
-                params["model"] = settings.extraction_model
-                params["max_tokens"] = settings.extraction_max_tokens
+                params["model"] = params.get("model") or settings.extraction_model
+                params["max_tokens"] = (
+                    params.get("max_tokens") or settings.extraction_max_tokens
+                )
                 response = await client.messages.parse(**params)  # extraction
             case ClaudeModeEnum.CREATE:
-                params["model"] = settings.chat_model
-                params["max_tokens"] = settings.chat_max_tokens
+                params["model"] = params.get("model") or settings.chat_model
+                params["max_tokens"] = (
+                    params.get("max_tokens") or settings.chat_max_tokens
+                )
                 response = await client.messages.create(**params)  # chat
     return response

@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     voyage_api_key: SecretStr
     database_url: str
     voyage_embedding_model: str = "voyage-4"
+    rag_answer_max_token: int = 3000
     extraction_model: str = "claude-opus-5-5"
     extraction_max_tokens: int = 1000
     chat_model: str = "claude-sonnet-5"

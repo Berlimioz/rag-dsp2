@@ -93,6 +93,9 @@ class Chunk(Base):
     )  # the unit's citation line, copied for display
     text: Mapped[str] = mapped_column(Text)  # the legal text, lead-ins restored
 
+    def to_s(self) -> str:
+        return f"[reference: {self.reference}] {self.citation}\n{self.text}"
+
 
 Index(
     "ix_chunks_embedding_hnsw",

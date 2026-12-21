@@ -90,7 +90,9 @@ async def extract_out_from(
 
 
 def append_response_content_to(response, m_list):
-    return m_list.append(extract_response_text_content(response))
+    m_list.append(
+        {"role": "assistant", "content": extract_response_text_content(response)}
+    )
 
 
 def append_response_usage_to(response, u_list):

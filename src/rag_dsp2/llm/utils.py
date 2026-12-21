@@ -7,3 +7,7 @@ def extract_response_text_content(response: AnthropicMessage) -> str:
     for b in text_blocks:
         response_content += b.text
     return response_content
+
+
+def claude_text_message_content(txt: str) -> dict:
+    return {"type": "text", "text": txt}
