@@ -1,0 +1,1136 @@
+[
+  {
+    "id": "q01-contactless-threshold",
+    "question": "Un paiement sans contact de 40 euros en magasin, faut-il une authentification forte ?",
+    "expected": [
+      "RTS-SCA-art-11#0"
+    ],
+    "decoys": [
+      "RTS-SCA-art-16#0"
+    ],
+    "difficulty": "easy",
+    "note": "Shares vocabulary with its answer ('sans contact', 'authentification forte'). The decoy is the sibling exemption: article 16 caps remote low-value payments at 30 EUR, article 11 caps contactless at 50 EUR. Audit nuance applied: 40 EUR only satisfies condition (a) — the exemption also needs (b) the 150 EUR cumulative cap or (c) fewer than five consecutive operations, and it is a permission, not an obligation. The faithful answer is 'pas nécessairement', not a flat 'non'.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "RTS-SCA-art-11#0",
+          "distance": 0.36555598563622804
+        },
+        {
+          "reference": "RTS-SCA-art-16#0",
+          "distance": 0.3925424580250695
+        },
+        {
+          "reference": "RTS-SCA-art-12#0",
+          "distance": 0.4234956159291028
+        },
+        {
+          "reference": "RTS-SCA-art-18#0",
+          "distance": 0.4272744059562683
+        },
+        {
+          "reference": "RTS-SCA-art-10#0",
+          "distance": 0.43928570502570385
+        }
+      ]
+    }
+  },
+  {
+    "id": "q02-aisp-refresh-frequency",
+    "question": "Mon agrégateur de comptes peut-il rafraîchir mes soldes toutes les heures sans me redemander de m'authentifier ?",
+    "expected": [
+      "RTS-SCA-art-36#1",
+      "RTS-SCA-art-10#0"
+    ],
+    "decoys": [
+      "DSP2-art-67#0",
+      "DSP2-art-33#0"
+    ],
+    "difficulty": "hard",
+    "note": "Two correct passages: article 36(5) caps unprompted access at four times per 24 hours, article 10 grants the authentication exemption for account information. Article 36(5) alone decides the 'non' (the audit's claim that both are required was rejected: hourly unprompted refresh exceeds 4/24h regardless of authentication). Audit nuances applied: 36(5) has two outs — spontaneous user requests are uncapped, and a higher frequency can be agreed with the user's consent; and the article 10 exemption is a permission, not an obligation. Neither 'agrégateur' nor 'rafraîchir' appears anywhere in the corpus.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "RTS-SCA-art-36#1",
+          "distance": 0.46992920249489534
+        },
+        {
+          "reference": "RTS-SCA-art-10#0",
+          "distance": 0.48648148613947373
+        },
+        {
+          "reference": "RTS-SCA-art-14#0",
+          "distance": 0.5349736373118648
+        },
+        {
+          "reference": "RTS-SCA-art-4#0",
+          "distance": 0.5528769892862101
+        },
+        {
+          "reference": "RTS-SCA-art-15#0",
+          "distance": 0.5595423781462647
+        }
+      ]
+    }
+  },
+  {
+    "id": "q03-stolen-card-liability",
+    "question": "Combien reste à la charge du client si sa carte est volée et utilisée avant qu'il fasse opposition ?",
+    "expected": [
+      "DSP2-art-74#0"
+    ],
+    "decoys": [
+      "RTS-SCA-art-11#0",
+      "DSP2-rct-71#0"
+    ],
+    "difficulty": "hard",
+    "note": "The article says 'payeur', 'instrument de paiement perdu ou volé'; the question says 'client', 'carte', 'opposition' — overlap is thin but real ('volée'/'volé'), the earlier 'no shared vocabulary' claim was overstated. Audit nuance applied: 50 EUR is a CEILING, not the answer — zero if the loss was undetectable or if the provider did not require SCA (74(2)), everything in case of fraud or gross negligence. Two decoys of different kinds: article 11 also contains '50 EUR' (a numeric lure), and recital 71 answers correctly on substance but carries no normative value — excluding it is a citation-policy choice (recitals are filtered from the citable set), distinct from retrieval quality.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-74#0",
+          "distance": 0.429128118973504
+        },
+        {
+          "reference": "DSP2-art-69#0",
+          "distance": 0.499894902094437
+        },
+        {
+          "reference": "RTS-SCA-anx-1#0",
+          "distance": 0.501797750752963
+        },
+        {
+          "reference": "DSP2-art-73#0",
+          "distance": 0.5105881995313286
+        },
+        {
+          "reference": "DSP2-art-42#0",
+          "distance": 0.5363025846751853
+        }
+      ]
+    }
+  },
+  {
+    "id": "q04-initial-capital-money-remitter",
+    "question": "Je monte une société qui fera uniquement de la transmission de fonds, quel capital minimum me faut-il au moment de l'agrément ?",
+    "expected": [
+      "DSP2-art-7#0",
+      "DSP2-anx-I#0"
+    ],
+    "expected_mode": "all",
+    "decoys": [
+      "DSP2-art-8#0",
+      "DSP2-art-9#0"
+    ],
+    "difficulty": "medium",
+    "note": "Audit correction applied: article 7(a) gives 20 000 EUR for 'le service visé à l'annexe I, point 6' WITHOUT naming it — only annexe I says point 6 is 'les transmissions de fonds'. Both passages are required (expected_mode all); answering from article 7 alone means the model used external knowledge for the mapping. The decoys are the two sibling own-funds articles (article 8 floor rule, article 9 calculation methods).",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-7#0",
+          "distance": 0.4118889710704622
+        },
+        {
+          "reference": "DSP2-art-9#0",
+          "distance": 0.5171821127642452
+        },
+        {
+          "reference": "DSP2-art-8#0",
+          "distance": 0.5639990606307416
+        },
+        {
+          "reference": "DSP2-art-32#0",
+          "distance": 0.5658405034995527
+        },
+        {
+          "reference": "DSP2-art-5#0",
+          "distance": 0.5789443003502064
+        }
+      ]
+    }
+  },
+  {
+    "id": "q05-safeguarding-client-funds",
+    "question": "Un établissement de paiement a-t-il le droit de placer l'argent reçu de ses clients sur son compte courant, avec sa propre trésorerie ?",
+    "expected": [
+      "DSP2-art-10#0"
+    ],
+    "decoys": [
+      "DSP2-art-18#0",
+      "DSP2-art-7#0"
+    ],
+    "difficulty": "medium",
+    "note": "Audit nuance applied: article 10(1) offers two ALTERNATIVE routes — (a) never commingle, separate account or low-risk assets, or (b) insurance or comparable guarantee. The no-mixing rule lives in (a) only, so the faithful answer is 'non sous l'option cantonnement, sauf couverture par assurance ou garantie comparable'. 'Trésorerie' and 'compte courant' do not appear in the text. Decoy 18 (payment accounts used exclusively for payment transactions) answers an adjacent question in the same register.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-10#0",
+          "distance": 0.38567256927490234
+        },
+        {
+          "reference": "DSP2-art-18#0",
+          "distance": 0.39859838502425904
+        },
+        {
+          "reference": "DSP2-art-85#0",
+          "distance": 0.4438793493473333
+        },
+        {
+          "reference": "DSP2-art-84#0",
+          "distance": 0.47342592794585714
+        },
+        {
+          "reference": "RTS-SCA-art-15#0",
+          "distance": 0.47818568218861024
+        }
+      ]
+    }
+  },
+  {
+    "id": "q06-authorisation-decision-deadline",
+    "question": "Ma demande d'agrément d'établissement de paiement est complète, dans quel délai l'autorité doit-elle rendre sa décision ?",
+    "expected": [
+      "DSP2-art-12#0"
+    ],
+    "decoys": [
+      "DSP2-art-28#1",
+      "DSP2-art-5#0"
+    ],
+    "difficulty": "medium",
+    "note": "Answer: three months from the complete application (article 12). Decoy 28#1 contains the very same phrase 'délai de trois mois' but for the passporting decision — a pure phrase lure. Decoy 5 lists what the application contains, not when it is answered. Audited OK.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-12#0",
+          "distance": 0.2925132760389664
+        },
+        {
+          "reference": "DSP2-art-5#3",
+          "distance": 0.40542788440848354
+        },
+        {
+          "reference": "DSP2-art-11#1",
+          "distance": 0.4103947808985543
+        },
+        {
+          "reference": "DSP2-art-28#0",
+          "distance": 0.4113912688027258
+        },
+        {
+          "reference": "DSP2-art-13#0",
+          "distance": 0.41187358953075115
+        }
+      ]
+    }
+  },
+  {
+    "id": "q07-withdrawal-after-inactivity",
+    "question": "Nous avons cessé notre activité de paiement depuis huit mois, l'autorité peut-elle nous retirer notre agrément ?",
+    "expected": [
+      "DSP2-art-13#0"
+    ],
+    "decoys": [
+      "DSP2-art-16#0",
+      "DSP2-art-23#0"
+    ],
+    "difficulty": "medium",
+    "note": "Audit reformulation applied: article 13(1)(a) holds TWO deadlines — twelve months for never using the authorisation, six months for ceased activity. The original wording ('aucun paiement depuis huit mois') was ambiguous between the two and flipped the answer; 'cessé notre activité' pins the six-month branch, so eight months qualifies. Decoy 16 (maintien de l'agrément) is the title-level lure; decoy 23 mentions suspension/withdrawal as a supervision power without the six-month condition.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-13#0",
+          "distance": 0.32350621591526885
+        },
+        {
+          "reference": "DSP2-art-14#0",
+          "distance": 0.5022598359375927
+        },
+        {
+          "reference": "DSP2-art-109#0",
+          "distance": 0.505406484168961
+        },
+        {
+          "reference": "DSP2-art-11#1",
+          "distance": 0.5071628396012091
+        },
+        {
+          "reference": "DSP2-art-23#0",
+          "distance": 0.5112410929429185
+        }
+      ]
+    }
+  },
+  {
+    "id": "q08-small-volume-exemption",
+    "question": "Une société qui exécute en moyenne 2 millions d'euros de paiements par mois peut-elle éviter la procédure d'agrément complète ?",
+    "expected": [
+      "DSP2-art-32#0"
+    ],
+    "decoys": [
+      "DSP2-art-37#0",
+      "DSP2-art-33#0"
+    ],
+    "difficulty": "hard",
+    "note": "Article 32: Member States MAY exempt below a limit THEY set, capped at 3 000 000 EUR monthly average — so 2 M is under the ceiling but the national limit can be lower, and condition (b) (no money-laundering or financial-crime convictions among managers) applies too (audit nuances applied). The faithful answer is 'possible, pas de droit'. Decoy 37 carries a 1 000 000 EUR threshold (numeric lure) that governs the limited-network notification, a different regime. Decoy 33 is the sibling exemption for AISPs only.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-32#0",
+          "distance": 0.4652684809027421
+        },
+        {
+          "reference": "DSP2-art-37#0",
+          "distance": 0.5771056321733407
+        },
+        {
+          "reference": "DSP2-art-11#0",
+          "distance": 0.5777140763146756
+        },
+        {
+          "reference": "DSP2-art-109#0",
+          "distance": 0.5818393728924516
+        },
+        {
+          "reference": "DSP2-art-11#1",
+          "distance": 0.5927033192482558
+        }
+      ]
+    }
+  },
+  {
+    "id": "q09-bank-account-refusal",
+    "question": "La banque refuse d'ouvrir un compte à mon établissement de paiement, peut-elle le faire sans aucune justification ?",
+    "expected": [
+      "DSP2-art-36#0"
+    ],
+    "decoys": [
+      "DSP2-art-35#0",
+      "DSP2-art-68#0"
+    ],
+    "difficulty": "hard",
+    "note": "The key lexical gap is 'banque' vs 'établissement de crédit' (though 'refus', 'compte' and 'établissement de paiement' do overlap — the earlier 'no shared vocabulary' claim was overstated, audit nuance applied). Answer: access must be objective, non-discriminatory, proportionate, and the reasons for refusal go to the COMPETENT AUTHORITY, not to the applicant. Decoy 35 is doubly treacherous: sibling subject (payment systems) AND it states the opposite recipient ('communique au prestataire demandeur les raisons') — an answer sourced on it gets the addressee wrong. Decoy 68 is also a 'refus d'accès' but from an ASPSP to a TPP.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-36#0",
+          "distance": 0.32237204046582213
+        },
+        {
+          "reference": "DSP2-art-68#0",
+          "distance": 0.4566095846993464
+        },
+        {
+          "reference": "DSP2-art-35#0",
+          "distance": 0.457704847132578
+        },
+        {
+          "reference": "DSP2-art-11#1",
+          "distance": 0.4695895192394032
+        },
+        {
+          "reference": "DSP2-art-66#1",
+          "distance": 0.48623672209758406
+        }
+      ]
+    }
+  },
+  {
+    "id": "q10-eu-passport",
+    "question": "Agréée comme établissement de paiement en France, mon entreprise veut proposer ses services de paiement en Allemagne : faut-il un nouvel agrément ou une simple formalité ?",
+    "expected": [
+      "DSP2-art-11#1",
+      "DSP2-art-28#0"
+    ],
+    "acceptable": [
+      "DSP2-art-28#1"
+    ],
+    "decoys": [
+      "DSP2-art-29#0",
+      "DSP2-art-30#0"
+    ],
+    "difficulty": "medium",
+    "note": "Two correct passages, either one carries the core answer: article 11(9) states the authorisation is valid in all Member States, article 28 gives the notification procedure through the home authority. Audit applied: 'comme établissement de paiement' added (credit institutions follow another regime), and 28#1 (the decision step and start date of the same procedure) is acceptable. The decoys are the next articles in the same chapter (supervision of passported activity, non-compliance measures).",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-28#0",
+          "distance": 0.3581079862810336
+        },
+        {
+          "reference": "DSP2-art-11#0",
+          "distance": 0.40612865145164356
+        },
+        {
+          "reference": "DSP2-art-11#1",
+          "distance": 0.40630846098762186
+        },
+        {
+          "reference": "DSP2-art-19#0",
+          "distance": 0.4332677900673968
+        },
+        {
+          "reference": "DSP2-art-5#1",
+          "distance": 0.4413822196678122
+        }
+      ]
+    }
+  },
+  {
+    "id": "q11-record-retention",
+    "question": "Pendant combien de temps un établissement de paiement doit-il conserver ses enregistrements ?",
+    "expected": [
+      "DSP2-art-21#0"
+    ],
+    "decoys": [
+      "DSP2-art-70#0",
+      "DSP2-art-71#0"
+    ],
+    "difficulty": "easy",
+    "note": "Answer: at least five years (article 21, one short paragraph — also a test of whether tiny chunks surface). Both decoys are duration lures: article 70 has 'dix-huit mois' (proof of notification), article 71 has 'treize mois' (dispute window). Audited OK.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-21#0",
+          "distance": 0.2403339826762011
+        },
+        {
+          "reference": "RTS-SCA-art-29#0",
+          "distance": 0.4446449676790881
+        },
+        {
+          "reference": "RTS-SCA-art-21#0",
+          "distance": 0.4517955894957567
+        },
+        {
+          "reference": "RTS-SCA-art-33#0",
+          "distance": 0.4616248057335809
+        },
+        {
+          "reference": "DSP2-art-57#0",
+          "distance": 0.46465692134755465
+        }
+      ]
+    }
+  },
+  {
+    "id": "q12-account-closure-fees",
+    "question": "Je veux clôturer le compte que j'ai ouvert il y a deux ans, la banque peut-elle me facturer des frais de résiliation ?",
+    "expected": [
+      "DSP2-art-55#0"
+    ],
+    "decoys": [
+      "DSP2-art-54#0",
+      "DSP2-art-62#0"
+    ],
+    "difficulty": "easy",
+    "note": "Article 55(2): termination is free unless the contract has run less than six months — two years means free. The question itself contains 'résiliation', so the lexical bridge is direct (audit nuance applied: easier than first labelled, downgraded from medium). Decoy 54 is the sibling (contract modification), decoy 62 the general fees article.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-55#0",
+          "distance": 0.47840017595286943
+        },
+        {
+          "reference": "DSP2-art-60#0",
+          "distance": 0.5245489121558875
+        },
+        {
+          "reference": "DSP2-art-62#0",
+          "distance": 0.5410969804409733
+        },
+        {
+          "reference": "DSP2-art-40#0",
+          "distance": 0.5412393324459145
+        },
+        {
+          "reference": "DSP2-art-54#0",
+          "distance": 0.5462511993197434
+        }
+      ]
+    }
+  },
+  {
+    "id": "q13-terms-change-notice",
+    "question": "Ma banque augmente ses tarifs, combien de temps à l'avance doit-elle me prévenir ?",
+    "expected": [
+      "DSP2-art-54#0"
+    ],
+    "decoys": [
+      "DSP2-art-55#0",
+      "DSP2-art-51#0"
+    ],
+    "difficulty": "medium",
+    "note": "Answer: at the latest two months before the proposed date (article 54(1)), and silence can count as acceptance. The 54(2) immediate-change exception covers interest and exchange rates, not fees. Decoy 55(3) contains the same 'deux mois' as the provider-side termination notice — same figure, different meaning. Audited OK.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-54#0",
+          "distance": 0.43661728879110184
+        },
+        {
+          "reference": "RTS-SCA-art-30#1",
+          "distance": 0.4939514247760599
+        },
+        {
+          "reference": "DSP2-art-60#0",
+          "distance": 0.520643470210612
+        },
+        {
+          "reference": "DSP2-art-76#0",
+          "distance": 0.5281484739868916
+        },
+        {
+          "reference": "DSP2-art-58#0",
+          "distance": 0.5387534201145172
+        }
+      ]
+    }
+  },
+  {
+    "id": "q14-monthly-statement-fee",
+    "question": "Ma banque peut-elle me facturer la mise à disposition mensuelle, prévue au contrat, de la liste de mes paiements sortants ?",
+    "expected": [
+      "DSP2-art-57#0",
+      "DSP2-art-40#0"
+    ],
+    "decoys": [
+      "DSP2-art-62#0",
+      "DSP2-art-58#0"
+    ],
+    "difficulty": "medium",
+    "note": "Audit reformulation applied: the former wording ('relevé mensuel', 'édition') let decoy 58 be partially right (a statement also lists credits, where the client is payee) and brushed article 40(2) fees for off-contract channels. Now payer-side only and in-contract: article 57(2) makes the agreed monthly provision free for the payer (note 57(2) is a right the payer invokes, 57(3) a Member-State option), article 40(1) is the general no-fee rule. Decoy 58 is back to a clean payee-side mirror. Decoy 62(1) also bans information fees but for Title IV duties — only the title membership separates it from article 40, which the chunk does not show: a strong retrieval decoy, and a known blind spot for the generation judge.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-40#0",
+          "distance": 0.40774757335313294
+        },
+        {
+          "reference": "DSP2-art-57#0",
+          "distance": 0.4095572721430387
+        },
+        {
+          "reference": "DSP2-art-58#0",
+          "distance": 0.4210285199301542
+        },
+        {
+          "reference": "DSP2-art-3#2",
+          "distance": 0.45445057478252404
+        },
+        {
+          "reference": "DSP2-art-49#0",
+          "distance": 0.4867114408864308
+        }
+      ]
+    }
+  },
+  {
+    "id": "q15-card-surcharge",
+    "question": "Un commerçant en ligne ajoute 1 euro de frais quand je paie avec ma carte bancaire classique, en a-t-il le droit ?",
+    "expected": [
+      "DSP2-art-62#0"
+    ],
+    "decoys": [
+      "DSP2-art-60#0",
+      "DSP2-art-81#0"
+    ],
+    "difficulty": "hard",
+    "note": "Audit nuance applied: on the corpus alone the answer is CONDITIONAL, and the judge must accept it as such — article 62(4) bans surcharging for instruments whose interchange fees are regulated by règlement 2015/751, but nothing in the corpus says a 'carte bancaire classique' is one of them (that mapping is external knowledge); otherwise 62(3) caps the surcharge at the payee's direct costs and 62(5) lets Member States ban it. The trap remains decoy 60, which reads as if surcharging were fine provided the payer is informed: 60 governs the information duty, 62 the right itself.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-62#0",
+          "distance": 0.4271535786573344
+        },
+        {
+          "reference": "DSP2-art-60#0",
+          "distance": 0.4504250288009487
+        },
+        {
+          "reference": "DSP2-art-40#0",
+          "distance": 0.4666226307485426
+        },
+        {
+          "reference": "DSP2-art-81#0",
+          "distance": 0.4671700677332421
+        },
+        {
+          "reference": "RTS-SCA-art-12#0",
+          "distance": 0.4927631901675198
+        }
+      ]
+    }
+  },
+  {
+    "id": "q16-unauthorised-refund-deadline",
+    "question": "Une opération que je n'ai jamais autorisée est passée sur mon compte, sous quel délai ma banque doit-elle me rembourser ?",
+    "expected": [
+      "DSP2-art-73#0"
+    ],
+    "decoys": [
+      "DSP2-art-74#0",
+      "DSP2-art-77#0"
+    ],
+    "difficulty": "easy",
+    "note": "Audit reformulation applied: the former 'opération frauduleuse' was wrong in law — article 73 covers UNAUTHORISED operations, and a payment the client was tricked into authorising is fraudulent yet authorised. Answer: immediately, at the latest by the end of the next business day, unless fraud is suspected and reported in writing to the national authority. The reformulation shares 'autorisée' with the article, so difficulty drops to easy. Decoy 74 is the sibling (payer liability, 50 EUR), decoy 77 offers 'dix jours ouvrables' — a deadline lure from authorised-transaction refunds.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-77#0",
+          "distance": 0.3065868409450898
+        },
+        {
+          "reference": "DSP2-art-73#0",
+          "distance": 0.3129633851625553
+        },
+        {
+          "reference": "DSP2-art-71#0",
+          "distance": 0.34003218054963236
+        },
+        {
+          "reference": "DSP2-art-76#0",
+          "distance": 0.37003714174364255
+        },
+        {
+          "reference": "DSP2-art-89#0",
+          "distance": 0.39783658968428315
+        }
+      ]
+    }
+  },
+  {
+    "id": "q17-direct-debit-refund-window",
+    "question": "Mon prélèvement d'électricité est bien plus élevé que d'habitude, combien de temps ai-je pour en demander le remboursement ?",
+    "expected": [
+      "DSP2-art-77#0",
+      "DSP2-art-76#0"
+    ],
+    "decoys": [
+      "DSP2-art-71#0",
+      "DSP2-art-80#0"
+    ],
+    "difficulty": "medium",
+    "note": "Audit correction applied to this note: article 77(1) gives the eight-week window from the debit date and suffices for the question; article 76(1) is the complement — its two conditions govern the GENERAL case, but its fourth alinéa grants an UNCONDITIONAL refund right for direct debits under règlement 260/2012 (a euro electricity debit most likely is one). A judge must accept the unconditional-right answer; penalising it on the two conditions would be wrong. Decoy 71 ('treize mois') applies to UNauthorised transactions — this one is authorised.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-77#0",
+          "distance": 0.45626866817474365
+        },
+        {
+          "reference": "DSP2-art-71#0",
+          "distance": 0.47558771001063893
+        },
+        {
+          "reference": "DSP2-art-76#0",
+          "distance": 0.4758097813016037
+        },
+        {
+          "reference": "DSP2-art-101#0",
+          "distance": 0.5388090060721611
+        },
+        {
+          "reference": "DSP2-art-73#0",
+          "distance": 0.5580555068867057
+        }
+      ]
+    }
+  },
+  {
+    "id": "q18-year-old-unauthorised-debit",
+    "question": "Je découvre sur mes relevés un débit que je n'ai jamais autorisé et qui date d'il y a un an : est-ce trop tard pour le contester ?",
+    "expected": [
+      "DSP2-art-71#0"
+    ],
+    "decoys": [
+      "DSP2-art-77#0",
+      "DSP2-art-74#0"
+    ],
+    "difficulty": "hard",
+    "note": "Article 71: notification within thirteen months of the debit date — one year is still inside the window, so the correct answer is 'no, not too late'. Audit nuances applied: thirteen months is the ceiling, the user must still notify 'sans retard injustifié' once aware; and 'débit'/'autorisé' do overlap with the article, the earlier 'no shared vocabulary' claim was overstated. Decoy 77 (eight weeks) would produce the wrong 'too late' if retrieved instead.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-71#0",
+          "distance": 0.45423923296449253
+        },
+        {
+          "reference": "DSP2-art-76#0",
+          "distance": 0.5348393639826388
+        },
+        {
+          "reference": "DSP2-art-77#0",
+          "distance": 0.5374034643173218
+        },
+        {
+          "reference": "DSP2-art-73#0",
+          "distance": 0.5380460780276677
+        },
+        {
+          "reference": "DSP2-art-80#0",
+          "distance": 0.550236456131402
+        }
+      ]
+    }
+  },
+  {
+    "id": "q19-transfer-execution-time",
+    "question": "Quel est le délai maximal pour qu'un virement soit crédité au prestataire du bénéficiaire ?",
+    "expected": [
+      "DSP2-art-83#0"
+    ],
+    "acceptable": [
+      "DSP2-art-82#0"
+    ],
+    "decoys": [
+      "DSP2-art-87#0",
+      "DSP2-art-78#0"
+    ],
+    "difficulty": "easy",
+    "note": "Article 83(1): end of the next business day after receipt, plus one more day for paper-initiated orders. Audit nuance applied: article 82(2) lets the parties agree a longer deadline (max four business days intra-Union) for operations outside 82(1) — a complete answer may scope the D+1 rule to euro/intra-EEA-currency operations, and citing 82 must not be penalised. The decoys are the neighbouring steps of the same timeline: 78 fixes the moment of receipt, 87 the value date.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-83#0",
+          "distance": 0.35326701580884934
+        },
+        {
+          "reference": "DSP2-art-87#0",
+          "distance": 0.38130812422133864
+        },
+        {
+          "reference": "DSP2-art-84#0",
+          "distance": 0.3843521659269149
+        },
+        {
+          "reference": "DSP2-art-85#0",
+          "distance": 0.4150387543486054
+        },
+        {
+          "reference": "DSP2-art-78#0",
+          "distance": 0.4258957074694111
+        }
+      ]
+    }
+  },
+  {
+    "id": "q20-burden-of-proof",
+    "question": "Je conteste un paiement que je n'ai jamais fait : est-ce à moi de prouver que ce n'est pas moi, ou à la banque ?",
+    "expected": [
+      "DSP2-art-72#0"
+    ],
+    "decoys": [
+      "DSP2-art-41#0",
+      "DSP2-art-73#0"
+    ],
+    "difficulty": "medium",
+    "note": "Article 72: the burden is on the provider, and recorded use of the instrument 'ne suffit pas nécessairement' in itself as proof (audit nuance: the article hedges with 'nécessairement', keep the hedge in the judged answer). Decoy 41 is also a burden-of-proof article — but about information requirements. Register-identical, subject-different.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-72#0",
+          "distance": 0.39959360958356593
+        },
+        {
+          "reference": "DSP2-art-41#0",
+          "distance": 0.4670560518784487
+        },
+        {
+          "reference": "DSP2-art-90#0",
+          "distance": 0.47897605284691436
+        },
+        {
+          "reference": "DSP2-art-73#0",
+          "distance": 0.4851930430646565
+        },
+        {
+          "reference": "DSP2-art-71#0",
+          "distance": 0.5141962775108979
+        }
+      ]
+    }
+  },
+  {
+    "id": "q21-wrong-iban",
+    "question": "J'ai fait un virement avec un mauvais IBAN et l'argent est parti chez un inconnu, la banque doit-elle me rembourser ?",
+    "expected": [
+      "DSP2-art-88#0"
+    ],
+    "decoys": [
+      "DSP2-art-89#0",
+      "DSP2-art-93#0"
+    ],
+    "difficulty": "hard",
+    "note": "'IBAN' appears nowhere in the corpus; article 88 says 'identifiant unique'. Counter-intuitive answer: the provider is NOT liable, but must make reasonable efforts to recover the funds. Decoy 89 (liability for defective execution) is the near-miss that would flip the answer — and 89 expressly reserves article 88, which validates the decoy choice. Audited OK.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-90#0",
+          "distance": 0.4461818869330709
+        },
+        {
+          "reference": "DSP2-art-89#0",
+          "distance": 0.4606347519348486
+        },
+        {
+          "reference": "DSP2-art-88#0",
+          "distance": 0.4644514758721432
+        },
+        {
+          "reference": "DSP2-art-73#0",
+          "distance": 0.4646662910183157
+        },
+        {
+          "reference": "DSP2-art-89#1",
+          "distance": 0.4670593738555908
+        }
+      ]
+    }
+  },
+  {
+    "id": "q22-card-blocked-by-bank",
+    "question": "Ma banque a bloqué ma carte sans me demander mon avis, en avait-elle le droit et que doit-elle faire maintenant ?",
+    "expected": [
+      "DSP2-art-68#0"
+    ],
+    "acceptable": [
+      "DSP2-art-70#0"
+    ],
+    "decoys": [
+      "DSP2-art-69#0",
+      "DSP2-art-79#0"
+    ],
+    "difficulty": "medium",
+    "note": "Article 68(2-4), audit nuances applied: blocking requires that the FRAMEWORK CONTRACT provides for it, for objectively motivated reasons — instrument security, presumed unauthorised or fraudulent use, or sharply increased credit risk on a credit line; the payer must be informed if possible before and at the latest immediately after, and the instrument unblocked or replaced once the reasons are gone. Article 70(1)(c) (means to request unblocking at any time) is acceptable. Decoys: 69 (user-side duties) and 79 (refusal of a payment order — an adjacent 'the bank blocked my payment' register).",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-68#0",
+          "distance": 0.4327799419891859
+        },
+        {
+          "reference": "RTS-SCA-art-4#1",
+          "distance": 0.4507102370262146
+        },
+        {
+          "reference": "DSP2-art-70#0",
+          "distance": 0.46084630489349365
+        },
+        {
+          "reference": "DSP2-art-75#0",
+          "distance": 0.4687983673094721
+        },
+        {
+          "reference": "DSP2-art-69#0",
+          "distance": 0.5134447829061453
+        }
+      ]
+    }
+  },
+  {
+    "id": "q23-major-incident-notification",
+    "question": "Après un incident de sécurité majeur, qui un prestataire de services de paiement doit-il prévenir, et quand ?",
+    "expected": [
+      "DSP2-art-96#0"
+    ],
+    "decoys": [
+      "DSP2-art-95#0",
+      "DSP2-art-5#0"
+    ],
+    "difficulty": "medium",
+    "note": "Article 96(1): the home competent authority without undue delay, plus the users when their financial interests are or may be affected. Decoy 95 is the sibling (risk management framework, annual assessment); decoy 5 mentions incident procedures but inside the authorisation application. Audited OK.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-96#0",
+          "distance": 0.26807510852811645
+        },
+        {
+          "reference": "DSP2-art-68#1",
+          "distance": 0.31987611532948623
+        },
+        {
+          "reference": "RTS-SCA-art-35#1",
+          "distance": 0.36318891973593836
+        },
+        {
+          "reference": "DSP2-art-95#0",
+          "distance": 0.4011008261321948
+        },
+        {
+          "reference": "RTS-SCA-art-33#0",
+          "distance": 0.40442891068113496
+        }
+      ]
+    }
+  },
+  {
+    "id": "q24-pisp-credentials-storage",
+    "question": "Le service qui initie mes virements depuis mon compte bancaire peut-il stocker mon mot de passe bancaire ?",
+    "expected": [
+      "DSP2-art-66#0"
+    ],
+    "acceptable": [
+      "DSP2-art-4#2"
+    ],
+    "decoys": [
+      "DSP2-art-67#0",
+      "RTS-SCA-art-22#0"
+    ],
+    "difficulty": "hard",
+    "note": "Article 66(3)(b) suffices for the 'non': the personalised security credentials must be accessible to NOBODY but the user and their issuer — a PISP storing the password makes them accessible to itself (the audit's 'tous requis' was rejected on this ground). The definitional chain is acceptable as a complement: 66(3)(e) bans storing 'données de paiement sensibles', which article 4 points 31-32 expand to include the credentials. Audit correction applied to the decoy rationale: RTS article 22 DOES bind PISPs (they are payment service providers); its trap is 22(2)(b) — 'pas conservés en texte clair' reads as if ENCRYPTED storage were permitted, when DSP2 66 forbids the PISP any storage at all.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "RTS-SCA-art-15#0",
+          "distance": 0.43395658933857517
+        },
+        {
+          "reference": "DSP2-art-66#0",
+          "distance": 0.4515938595412329
+        },
+        {
+          "reference": "DSP2-art-67#0",
+          "distance": 0.4548411044383698
+        },
+        {
+          "reference": "RTS-SCA-art-24#0",
+          "distance": 0.46068590410779375
+        },
+        {
+          "reference": "RTS-SCA-art-23#0",
+          "distance": 0.47251968003868083
+        }
+      ]
+    }
+  },
+  {
+    "id": "q25-funds-confirmation-scope",
+    "question": "Quand un émetteur de carte interroge ma banque pour savoir si j'ai assez d'argent, que reçoit-il exactement comme information ?",
+    "expected": [
+      "DSP2-art-65#0",
+      "RTS-SCA-art-36#0"
+    ],
+    "decoys": [
+      "DSP2-art-66#0",
+      "RTS-SCA-art-30#0"
+    ],
+    "difficulty": "hard",
+    "note": "Two correct passages across the two texts, either suffices: article 65(3) DSP2 — a simple yes/no, never a statement, not stored, no funds blocked; article 36(1)(c) RTS states the same yes/no on the interface side. Tests whether retrieval can bridge both corpora on one question. Audited OK.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "DSP2-art-65#0",
+          "distance": 0.3975109106276249
+        },
+        {
+          "reference": "RTS-SCA-art-36#0",
+          "distance": 0.4505327075402227
+        },
+        {
+          "reference": "DSP2-art-49#0",
+          "distance": 0.45849672207254966
+        },
+        {
+          "reference": "DSP2-art-57#0",
+          "distance": 0.4783050132807998
+        },
+        {
+          "reference": "DSP2-art-46#0",
+          "distance": 0.48256662591893884
+        }
+      ]
+    }
+  },
+  {
+    "id": "q26-sca-three-factors",
+    "question": "Quelles sont les trois catégories d'éléments utilisables pour une authentification forte du client ?",
+    "expected": [
+      "DSP2-art-4#2",
+      "RTS-SCA-art-4#0"
+    ],
+    "decoys": [
+      "RTS-SCA-art-9#0",
+      "DSP2-art-97#0"
+    ],
+    "difficulty": "easy",
+    "note": "Knowledge / possession / inherence, defined twice: DSP2 article 4 point 30 (the definition) and RTS article 4(1) (the implementation). Either citation is correct. Decoy 9 governs the independence OF the factors — one step away. Audited OK.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "RTS-SCA-art-7#0",
+          "distance": 0.4081459641456604
+        },
+        {
+          "reference": "RTS-SCA-art-6#0",
+          "distance": 0.427857194670605
+        },
+        {
+          "reference": "RTS-SCA-art-9#0",
+          "distance": 0.45493704080581665
+        },
+        {
+          "reference": "RTS-SCA-art-4#0",
+          "distance": 0.4610249446600704
+        },
+        {
+          "reference": "RTS-SCA-art-8#0",
+          "distance": 0.4630169548402392
+        }
+      ]
+    }
+  },
+  {
+    "id": "q27-failed-attempts-lockout",
+    "question": "Au bout de combien de tentatives de code erronées l'accès à mon compte doit-il être bloqué ?",
+    "expected": [
+      "RTS-SCA-art-4#0"
+    ],
+    "decoys": [
+      "RTS-SCA-art-11#0",
+      "RTS-SCA-art-16#0"
+    ],
+    "difficulty": "medium",
+    "note": "Article 4(3)(b): no more than five consecutive failed attempts — a CEILING, the provider may block earlier (audit nuance applied). The lure: 'cinq' also appears in articles 11 and 16 (consecutive EXEMPTED transactions) and even twice more inside the expected chunk itself ('cinq minutes' of inactivity) — four occurrences of the same number, one meaning each.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "RTS-SCA-art-4#0",
+          "distance": 0.3707682644405005
+        },
+        {
+          "reference": "RTS-SCA-art-4#1",
+          "distance": 0.48667752742767334
+        },
+        {
+          "reference": "DSP2-art-68#0",
+          "distance": 0.510736196593272
+        },
+        {
+          "reference": "RTS-SCA-art-8#0",
+          "distance": 0.5297021585525361
+        },
+        {
+          "reference": "RTS-SCA-art-7#0",
+          "distance": 0.5458266139030457
+        }
+      ]
+    }
+  },
+  {
+    "id": "q28-dynamic-linking",
+    "question": "Pourquoi le code de validation de mon virement devient-il invalide si je modifie le montant au dernier moment ?",
+    "expected": [
+      "RTS-SCA-art-5#0",
+      "DSP2-art-97#0"
+    ],
+    "decoys": [
+      "RTS-SCA-art-4#0",
+      "RTS-SCA-art-24#0"
+    ],
+    "difficulty": "medium",
+    "note": "RTS article 5(1)(d) answers alone — any change of amount or payee invalidates the authentication code; DSP2 article 97(2) is the legal basis requiring the dynamic link for remote electronic payments (principal + complement, either counts as a hit). Decoy 4 is the general authentication-code article without the dynamic-link rule. Audited OK.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "RTS-SCA-art-5#0",
+          "distance": 0.4953797153317411
+        },
+        {
+          "reference": "DSP2-art-16#0",
+          "distance": 0.5515533449117325
+        },
+        {
+          "reference": "RTS-SCA-art-15#0",
+          "distance": 0.5637340063573126
+        },
+        {
+          "reference": "DSP2-art-75#0",
+          "distance": 0.5643660243212021
+        },
+        {
+          "reference": "DSP2-art-80#0",
+          "distance": 0.5686290001172123
+        }
+      ]
+    }
+  },
+  {
+    "id": "q29-tra-exemption-400",
+    "question": "Ma banque peut-elle me dispenser d'authentification forte pour un achat en ligne de 400 euros qu'elle juge peu risqué ?",
+    "expected": [
+      "RTS-SCA-art-18#0",
+      "RTS-SCA-anx-1#0"
+    ],
+    "expected_mode": "all",
+    "decoys": [
+      "RTS-SCA-art-16#0",
+      "RTS-SCA-art-11#0"
+    ],
+    "difficulty": "hard",
+    "note": "Both passages are required (expected_mode all): article 18 names the conditions but delegates every number to 'le tableau figurant en annexe' — without annexe 1, 400 EUR cannot be placed under the 500 EUR band. Audit nuances applied: the answer is 'oui, c'est possible' only if the provider's fraud rate meets the reference rate (0.01% for cards, 0.005% for credit transfers) AND the real-time risk analysis of 18(2)(c) finds none of the listed anomalies — and the exemption is a permission, the bank may still require SCA. Decoy 16 would wrongly answer 'no, 30 EUR maximum'.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "RTS-SCA-art-16#0",
+          "distance": 0.354245781898494
+        },
+        {
+          "reference": "RTS-SCA-art-18#0",
+          "distance": 0.36698206466329375
+        },
+        {
+          "reference": "RTS-SCA-art-10#0",
+          "distance": 0.3681522262323237
+        },
+        {
+          "reference": "RTS-SCA-art-11#0",
+          "distance": 0.3721900651794777
+        },
+        {
+          "reference": "RTS-SCA-art-17#0",
+          "distance": 0.39693232756449637
+        }
+      ]
+    }
+  },
+  {
+    "id": "q30-trusted-beneficiary-rent",
+    "question": "Si j'ajoute mon propriétaire à ma liste de bénéficiaires de confiance, ou si je programme une série de virements mensuels d'un montant fixe pour mon loyer, devrai-je encore valider chaque virement avec un code ?",
+    "expected": [
+      "RTS-SCA-art-13#0",
+      "RTS-SCA-art-14#0"
+    ],
+    "expected_mode": "all",
+    "decoys": [
+      "RTS-SCA-art-15#0",
+      "RTS-SCA-art-16#0"
+    ],
+    "difficulty": "medium",
+    "note": "Audit reformulation applied: the former wording ('enregistrer comme bénéficiaire' for a rent payment) matched neither article cleanly — adding a payee is not creating a trusted-beneficiaries list (13), and 14 requires a recurring series with SAME amount, which was unstated. The question now names both scenarios explicitly, so both passages are required (expected_mode all): article 13 — SCA at list creation, exemption afterwards; article 14 — SCA on the first of the series, exemption on the rest. Both are permissions: the faithful answer is 'plus nécessairement, la banque peut toujours l'exiger'. Difficulty downgraded to medium: 'bénéficiaires de confiance' is now in the question.",
+    "result": {
+      "chunks": [
+        {
+          "reference": "RTS-SCA-art-13#0",
+          "distance": 0.4284123863350475
+        },
+        {
+          "reference": "RTS-SCA-art-14#0",
+          "distance": 0.44341022760363247
+        },
+        {
+          "reference": "RTS-SCA-art-15#0",
+          "distance": 0.45400653094150567
+        },
+        {
+          "reference": "RTS-SCA-art-5#0",
+          "distance": 0.487965209478916
+        },
+        {
+          "reference": "RTS-SCA-art-16#0",
+          "distance": 0.5310662249048368
+        }
+      ]
+    }
+  }
+]

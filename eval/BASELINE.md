@@ -64,3 +64,57 @@ Two things worth keeping:
 - **Open, for step 6**: bring recitals back as *context* that may inform an answer
   but may never be cited as the rule. That is the legally correct model and it
   needs the prompt to carry two kinds of source, not one.
+
+---
+
+# Retrieval on the full evaluation set — 29/12/2026
+
+Measured by `scripts/score_retrieval.py` on the 30-question set of `b2ef42e`,
+`voyage-4` (1024 dim), cosine distance, `limit=5`, 336 chunks, recitals filtered.
+Questions embedded as `input_type="query"` in a single request.
+
+**Known-answer gate**: q01–q03 reproduce section B of 19/12 exactly — recall@1
+3/3, margins equal to the third decimal. The scorer measures the same system.
+
+## A. Aggregates
+
+**recall@1 = 23/30 · recall@5 = 28/30.**
+
+Reading correction: recall@1 is structurally capped at 27/30 — the three
+`expected_mode: "all"` questions (q04, q29, q30) need two passages and can never
+fit a top-1. On the 27 reachable questions: **23/27 (85%)**. And q30's "miss" is
+in fact an optimal result: both expected passages sit at ranks 1 and 2.
+
+## B. The seven non-hits, and what they group into
+
+| | rank | margin r1→r2 | what happened |
+|---|---|---|---|
+| q16 refund deadline | 2 | 0.006 | decoy `DSP2-art-77#0` **wins rank 1** (the planned deadline lure) |
+| q21 wrong IBAN | 3 | 0.014 | decoy `DSP2-art-89#0` **wins rank 1** (the planned near-miss) |
+| q24 PISP credentials | 2 | 0.018 | expected at rank 2 |
+| q26 SCA three factors | 4 | 0.020 | decoy `RTS-SCA-art-9#0` ahead — an "easy" question at rank 4 |
+| q30 trusted beneficiary | 2 | 0.015 | both expected at ranks 1–2: optimal, capped by construction |
+| q04 initial capital | — | 0.105 | **annexe I absent from top-5** (hit@5 fails) |
+| q29 TRA exemption | — | 0.013 | **RTS annex table absent from top-5** (hit@5 fails) |
+
+Two distinct diseases:
+
+1. **Small-margin losses (q16, q21, q24, q26): every margin is ≤ 0.02.** The
+   right passage is immediately behind a register-identical neighbour — the
+   designed decoys win exactly where they were built to. This is the quadrant
+   a second signal can flip: these four are **the named targets of step 4**
+   (hybrid BM25 + RRF).
+2. **Annex chunks do not surface (q04, q29).** Lists and bare tables are as far
+   from a natural-language question as recital prose was close to one — the
+   19/12 finding, inverted. Prognosis differs per case: q04 should fall to a
+   lexical pass (annexe I literally contains "transmissions de fonds", the
+   question's own words); q29 likely will not (the annex says "500 EUR", the
+   question says "400 euros", zero shared vocabulary) — that one points to a
+   structural article→annex link, not to BM25. To be measured, not assumed.
+
+## C. Still pending
+
+- The rank-1 distances of the three `out_of_corpus` questions are not logged in
+  the scorer output yet (contract point 4).
+- Decision to make next: generation eval (LLM-as-judge, faithfulness, the o02
+  attribution lever) versus step 4 now that its targets are named.

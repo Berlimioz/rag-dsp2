@@ -11,10 +11,12 @@ def voyageai_client():
     return voyageai.Client()
 
 
-def embed_documents(texts: list[str], settings: Settings) -> list[list[float]]:
+def embed_documents(
+    texts: list[str], settings: Settings, input_type: str | None = "document"
+) -> list[list[float]]:
     documents_embeddings = (
         voyageai_client()
-        .embed(texts, model=settings.voyage_embedding_model, input_type="document")
+        .embed(texts, model=settings.voyage_embedding_model, input_type=input_type)
         .embeddings
     )
     if len(documents_embeddings) == len(texts):
