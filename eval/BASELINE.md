@@ -196,7 +196,16 @@ measurement now exists:
 - **Decided**: recitals out of retrieval BY DEFAULT in the chain (service-level
   `set_default_options`, explicit opt-out possible). The 19/12 decision finally
   lives in the code that answers.
-- **Open — the next decision**: attribution lever first (targets: 0/3 and the
-  17 faithful fails above) or step 4 hybrid first (targets: the four ≤0.02
-  margins and q04/q29 of 29/12). Both "befores" are now frozen; whichever runs
-  first is measured against this section and the 29/12 one.
+- **Decided (30/12, on the numbers): attribution lever first; step 4 hybrid
+  CUT as planned and re-scoped.** The judge run settled it: the four small-margin
+  retrieval losses (q16, q21, q24, q26) all come out correct=true — generation
+  reads its top-5 and recovers rank 2-4 passages, so the hybrid's original
+  justification (recall@1) is worth ~nothing end to end. q04/q29 also come out
+  correct=true but ONLY through the leak (faithful=false, answered from memory):
+  once the lever constrains answers to their extracts, these two will degrade on
+  `correct` — that degradation is the signal that will size the replacement fix,
+  an "annex access" pass (likely a structural article→annex join: q29 shares no
+  vocabulary with its annex, BM25 would be as blind as the vectors).
+  **Success criteria for the lever, declared before running**: out-of-corpus
+  0/3 → 3/3 on the combined rule; in-corpus faithful 13/30 → as high as it goes;
+  watch `correct` on q04/q29.
