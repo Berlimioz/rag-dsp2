@@ -126,14 +126,15 @@ def create_file_and_parents(filepath):
 
 def load_json_from_file(filepath: Path, none_create: bool | None = False):
     file_json = None
-    try:
-        with open(filepath, "r", encoding="utf-8") as file:
-            file_json = json.load(file)
-    except FileNotFoundError as err:
-        if none_create:
-            create_file_and_parents(filepath)
-        else:
-            raise err  # noqa: TRY201
+    if not (filepath.exists() and filepath.stat().st_size == 0):
+        try:
+            with open(filepath, "r", encoding="utf-8") as file:
+                file_json = json.load(file)
+        except FileNotFoundError as err:
+            if none_create:
+                create_file_and_parents(filepath)
+            else:
+                raise err  # noqa: TRY201
     return file_json
 
 
