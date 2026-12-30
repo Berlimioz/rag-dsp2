@@ -13,18 +13,19 @@ on the plumbing.
 
 ## Current state
 
-The retrieval half does not exist yet. What is built is the API skeleton and one
-real LLM endpoint, both covered by tests and CI.
+The full RAG chain works end to end and is **measured** (see "Evaluation
+results" below): corpus ingestion into pgvector, vector retrieval, and answers
+with citations checked against the base — an emitted reference that does not
+exist in the corpus cannot reach the caller. The chain currently lives in the
+service layer and `scripts/` (`rag_query_answer.py`); it is not exposed as an
+HTTP endpoint yet.
 
 | Endpoint | Status |
 |---|---|
 | `GET /health` | works — returns `{"status": "ok"}` |
 | `POST /v1/extract` | works end to end, see below |
+| `POST /v1/chat` | works — persisted conversations |
 | `POST /v1/documents` | **validation only** — returns a hardcoded `id`, persists nothing |
-
-Not started yet, despite what `compose.yaml` suggests: there is **no database access
-anywhere in the code**. The `pgvector/pgvector:pg17` service is declared in compose for
-the next step, but nothing connects to it. No embeddings, no retrieval, no citations.
 
 ### What `POST /v1/extract` does
 
@@ -110,12 +111,48 @@ the directive and the regulation do not use the same apostrophe.
 markup (`tests/fixtures/mini_act.xhtml`) for the rules, and the downloaded
 corpus — skipped when absent — for the counts above.
 
+## Evaluation results
+
+The chain is measured, not demoed. The ground truth is a 30-question set — plus
+3 out-of-corpus questions where the right answer is a refusal — written from the
+chunk text in base and audited by an external AI (`eval/questions.json`). Every
+dated measurement lives in `eval/BASELINE.md`. As of 30/12/2026:
+
+**Retrieval** (`scripts/score_retrieval.py` — is the expected passage in the
+top-k?):
+
+| metric | score |
+|---|---|
+| recall@1 | 23/30 — 85% of the 27 questions a top-1 can satisfy |
+| recall@5 | 28/30 |
+
+The two misses at k=5 share one cause: annex chunks — bare lists and tables —
+do not surface vectorially. They are the named target of a future hybrid
+retrieval pass (BM25 + rank fusion), alongside four questions lost at margins
+below 0.02.
+
+**Generation** (`scripts/runner.py` freezes the chain's answers,
+`scripts/judge.py` scores them — an LLM judge validated on known-answer
+fixtures before being trusted, three dimensions: faithful, correct, refusal):
+
+| population | combined pass |
+|---|---|
+| in-corpus (30) | 13/30 |
+| out-of-corpus (3, refusal expected) | 0/3 |
+
+Every failing answer carries the list of its unsupported claims, so the
+failures are named, not just counted. The dominant failure mode: the model
+attributes content to sources absent from the provided extracts — including,
+on the hardest refusal test, a regulation it knows from training but that is
+deliberately kept out of the corpus. This measured "before" is the baseline
+for the next iteration: constraining the answers to assert only what their
+extracts support.
+
 ## Stack
 
 **In use today:** FastAPI, Pydantic and pydantic-settings, the Anthropic Python
-SDK, uv for dependencies, Docker and docker compose, GitHub Actions.
-
-**Declared, not wired yet:** PostgreSQL 17 + pgvector.
+SDK, PostgreSQL 17 + pgvector (SQLAlchemy async), Voyage AI embeddings, uv for
+dependencies, Docker and docker compose, GitHub Actions.
 
 ## Getting started
 
@@ -156,7 +193,7 @@ from the working directory.
 uv run pytest
 ```
 
-13 tests, no network access: `tests/test_extract.py` replaces the Anthropic client
+44 tests, no LLM network access: `tests/test_extract.py` replaces the Anthropic client
 and the settings through `app.dependency_overrides`, and `tests/test_api.py` builds
 its `TestClient` without entering it as a context manager, so the `lifespan` — and
 the API key it would require — never runs. **No key is needed to run the suite.**
@@ -193,7 +230,7 @@ as a trace of the steps; the API does not import them.
 
 ## Next steps
 
-1. `/chat` endpoint — brings in the first database access of the project.
-2. Real persistence for `POST /v1/documents`.
-3. Embeddings and vector search on pgvector.
-4. Answers with citations down to the article — the actual goal.
+1. The next measured iteration — attribution-constrained answering or hybrid
+   retrieval (BM25 + rank fusion), whichever the baselines justify first.
+2. Expose the RAG chain as an HTTP endpoint.
+3. A full architecture-and-choices pass on this README at module close.

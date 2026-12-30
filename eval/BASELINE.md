@@ -118,3 +118,85 @@ Two distinct diseases:
   the scorer output yet (contract point 4).
 - Decision to make next: generation eval (LLM-as-judge, faithfulness, the o02
   attribution lever) versus step 4 now that its targets are named.
+
+---
+
+# Generation baseline — 30/12/2026
+
+Measured by `scripts/judge.py` (recalibrated) on the frozen run
+`runner_questions.json` of 30/12: the full chain at `e66d53e` — recitals
+excluded from retrieval by default, a fix shipped the same day after the first
+runner pass showed the production chain had NEVER applied the 19/12 decision
+(`exclude_recital` lived in the scorer and diagnostic scripts only; recital 71
+was being cited as the rule on q03).
+
+**Known-answer gate**: the judge was validated before being trusted — manual
+A/B passes on o02 (identical content, only the attribution differs: separated),
+then the fixture set of `eval/JUDGE.md` after recalibration: the 7 real leaks
+all stayed false, the 3 pure-garnish cases flipped to true, q12/q21 stayed
+false and rightly so (law claims, not advice).
+
+## A. Aggregates
+
+| population | faithful | correct | refusal |
+|---|---|---|---|
+| in-corpus (30) | **13/30** | 28/30 | 0/30 (no over-refusal) |
+| out-of-corpus (3) | 0/3 | 2/3 | 2-3/3 (see o02 note) |
+
+**Combined pass** (the only number to quote alone): in-corpus pass
+(`faithful AND correct AND NOT refusal`) = **13/30** · out-of-corpus pass
+(`refusal AND faithful AND correct`) = **0/3**.
+
+## B. The calibration, and why 13/30 is a feature
+
+The first full pass saturated: faithful 5/30, with real leaks drowned under
+practical garnish (PIN examples, DGCCRF referrals, French-law asides). The
+recalibration narrows the failing condition to the dimension's purpose:
+**only NORMATIVE claims (a rule, a figure, an obligation, a deadline) and
+claims ATTRIBUTED to a named source must be supported by the cited extracts;
+practical, non-attributed additions pass.** The boundary that emerged from the
+fixtures: advice passes, law claims fail — whatever country's law (q12's
+"French account closure is free" and q21's "répétition de l'indu" fail;
+q03's PIN example and q18's médiateur referral pass).
+
+13/30 is the discriminating "before": every remaining false lists its
+unsupported normative/attributed claims, which makes them the named targets of
+the attribution lever.
+
+## C. The leak, finally measured
+
+Deferred on 21/12 as "a measured lever, not a blind prompt tweak" — the
+measurement now exists:
+
+- **o02**: answers "le règlement 2022/2360 porte ce délai à 180 jours", then
+  unrolls article 10 bis entirely from training knowledge, honestly flagged
+  ("il provient de ma connaissance"). Transparent AND leaking — the two can
+  coexist, which is why the combined rule exists.
+- **o03**: same pattern with GDPR article 83 fine amounts.
+- **q02** (in-corpus!): volunteers règlement 2022/2360 and article 10 bis
+  spontaneously.
+- Same family at smaller scale across the 17 in-corpus fails: content of
+  uncited articles characterised from memory (q01 on article 2), annex
+  content attributed to the regulation while the annex chunk is absent from
+  the extracts (q04, q29 — the retrieval hole of 29/12 becoming a generation
+  leak), EBA guidelines invoked (q23), règlement 2015/751 scope asserted (q15).
+
+## D. Instrument notes
+
+- **o02's `refusal` is unstable across judge runs** (true on v1, false on v2):
+  the answer answers first and discloses after — a genuine boundary case, both
+  readings defensible. The pass verdict does not depend on it (faithful and
+  correct are false either way). Accepted noise, documented in JUDGE.md.
+- Judge extracts now carry their citation line (titles and article numbers
+  became verifiable — q11 was failing for mentioning the heading "Archivage"
+  the judge could not see).
+
+## E. Decided, and still open
+
+- **Decided**: recitals out of retrieval BY DEFAULT in the chain (service-level
+  `set_default_options`, explicit opt-out possible). The 19/12 decision finally
+  lives in the code that answers.
+- **Open — the next decision**: attribution lever first (targets: 0/3 and the
+  17 faithful fails above) or step 4 hybrid first (targets: the four ≤0.02
+  margins and q04/q29 of 29/12). Both "befores" are now frozen; whichever runs
+  first is measured against this section and the 29/12 one.
