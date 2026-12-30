@@ -1,7 +1,5 @@
 import asyncio
-import json
 from itertools import takewhile
-from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -10,28 +8,17 @@ from rag_dsp2.crud.chunks import query_chunks
 from rag_dsp2.db.session import LocalSession
 from rag_dsp2.ingestion.embedding import embed_documents
 from rag_dsp2.services.answering import retrieve_valid_chunks
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-EVAL_DIR = PROJECT_ROOT / "eval"
-
-
-def eval_path(filename) -> Path:
-    return EVAL_DIR / filename
+from scripts.utils import eval_path, load_json_from_file, save_json_to_file
 
 
 def load_questions(filename: str, listname: str | None = None) -> list[dict]:
+    file_json = load_json_from_file(eval_path(filename))
     questions = []
-    with open(eval_path(filename), "r", encoding="utf-8") as file:
-        if listname is None:
-            questions = json.load(file)
-        else:
-            questions = json.load(file)[listname]
+    if listname is None:
+        questions = file_json
+    else:
+        questions = file_json[listname]
     return questions
-
-
-def save_questions(filename: str, questions: list[dict]):
-    with open(eval_path(filename), "w", encoding="utf-8") as file:
-        json.dump(questions, file, indent=2, ensure_ascii=False)
 
 
 # From a questions list, returns the list enhanced
@@ -196,9 +183,10 @@ if __name__ == "__main__":
             questions_with_result = await enhance_questions_with_query_result(
                 questions=questions, settings=get_settings(), session=session
             )
-            save_questions(
-                filename="questions_with_result.json", questions=questions_with_result
+            save_json_to_file(
+                eval_path("questions_with_result.json"), questions_with_result
             )
+
             questions_with_result = load_questions("questions_with_result.json")
             full_result = enhance_questions_with_score_retrieval(
                 questions=questions_with_result, k_recalls=[1, 5]

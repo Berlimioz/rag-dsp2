@@ -20,6 +20,15 @@ from rag_dsp2.services.extraction import (
 )
 
 
+def set_default_options(options: dict | None = None):
+    if options is None:
+        options = {}
+    # By default we exclude recital from chunks to retrieve
+    if "exclude_recital" not in options:
+        options["exclude_recital"] = True
+    return options
+
+
 async def answer_query(
     query: str,
     settings: Settings,
@@ -28,6 +37,7 @@ async def answer_query(
     messages: list | None = None,
     options: dict | None = None,
 ) -> RagOutput:
+    options = set_default_options(options)
     # We retrieve the 5 best results for the query
     raw_result = await get_raw_query_result(
         query=query, settings=settings, session=session, options=options
@@ -44,7 +54,11 @@ async def answer_query(
         }
     )
     usages = []
-    rag_output = RagOutput()
+    rag_output = RagOutput(
+        query_references=[
+            (chunk.reference, distance) for chunk, distance in references_result
+        ]
+    )
     rag_answer = None
     try:
         rag_answer = await rag_answer_from(
@@ -117,7 +131,7 @@ async def rag_answer_from(
 async def validate_rag_answer_references(
     db_session: AsyncSession, rag_answer: RagAnswer
 ):
-    distinct_references = [ref[0] for ref in rag_answer.references]
+    distinct_references = rag_answer.references
     real_chunks = [
         res[0]
         for res in await get_distinct_chunks_by_references(

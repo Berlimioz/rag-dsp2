@@ -18,7 +18,7 @@ def display_rag_answer(rag_answer: RagAnswer):
     if rag_answer.no_reference_found:
         print("NO REFERENCE FOUND.")
     else:
-        print(", ".join([ref[0] for ref in rag_answer.references]))
+        print(", ".join(rag_answer.references))
     print("--------------------------------------")
 
 

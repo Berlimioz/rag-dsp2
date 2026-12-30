@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 BLEU, VERT, ROUGE = "\033[94m", "\033[92m", "\033[91m"
 GRIS, ORANGE, RESET = "\033[90m", "\033[38;5;208m", "\033[0m"
 
@@ -14,6 +17,10 @@ MODEL_COSTS = {
 
 CACHE_WRITE_FACTOR = 1.25  # 1.25 = default TTL (5 min). Upgrade to 2.00 if someday we write ttl: "1h" in a cache_control.
 CACHE_READ_FACTOR = 0.10
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+EVAL_DIR = PROJECT_ROOT / "eval"
 
 
 def claude_messages(messages):
@@ -106,3 +113,30 @@ def extract_text_response_content(response):
     for b in blocks:
         response_content += b.text
     return response_content
+
+
+def eval_path(filename) -> Path:
+    return EVAL_DIR / filename
+
+
+def create_file_and_parents(filepath):
+    filepath.parent.mkdir(parents=True, exist_ok=True)
+    filepath.touch()
+
+
+def load_json_from_file(filepath: Path, none_create: bool | None = False):
+    file_json = None
+    try:
+        with open(filepath, "r", encoding="utf-8") as file:
+            file_json = json.load(file)
+    except FileNotFoundError as err:
+        if none_create:
+            create_file_and_parents(filepath)
+        else:
+            raise err  # noqa: TRY201
+    return file_json
+
+
+def save_json_to_file(filepath: Path, data):
+    with open(filepath, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=2, ensure_ascii=False)

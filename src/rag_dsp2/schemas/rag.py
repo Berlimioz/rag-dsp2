@@ -12,7 +12,7 @@ class RagOutoutTypeEnum(str, Enum):
 
 class RagAnswer(BaseModel):
     answer: str
-    references: list[tuple[str, float]]
+    references: list[str]
     no_reference_found: bool | None = False
 
 
@@ -21,3 +21,4 @@ class RagOutput(BaseModel):
     output_result_state: RagOutoutTypeEnum | None = RagOutoutTypeEnum.failed
     output_error_message: str | None = None
     usages: list[RequestUsage] = Field(default_factory=list)
+    query_references: list[tuple[str, float]] | None = None
