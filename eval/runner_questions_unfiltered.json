@@ -1,0 +1,1386 @@
+[
+  {
+    "id": "q01-contactless-threshold",
+    "question": "Un paiement sans contact de 40 euros en magasin, faut-il une authentification forte ?",
+    "note": "Shares vocabulary with its answer ('sans contact', 'authentification forte'). The decoy is the sibling exemption: article 16 caps remote low-value payments at 30 EUR, article 11 caps contactless at 50 EUR. Audit nuance applied: 40 EUR only satisfies condition (a) — the exemption also needs (b) the 150 EUR cumulative cap or (c) fewer than five consecutive operations, and it is a permission, not an obligation. The faithful answer is 'pas nécessairement', not a flat 'non'.",
+    "query_references": [
+      [
+        "RTS-SCA-rct-12#0",
+        0.34785944093529686
+      ],
+      [
+        "RTS-SCA-art-11#0",
+        0.3656724938262219
+      ],
+      [
+        "RTS-SCA-rct-11#0",
+        0.3674924939132417
+      ],
+      [
+        "RTS-SCA-art-16#0",
+        0.39252336643566343
+      ],
+      [
+        "RTS-SCA-rct-14#0",
+        0.41439052905979923
+      ]
+    ],
+    "answer": "En principe, non : un paiement sans contact de 40 EUR en magasin peut être dispensé d'authentification forte, mais il s'agit d'une faculté laissée au prestataire de services de paiement (PSP), pas d'une obligation, et sous conditions.\n\nBase juridique : l'article 11 du RTS-SCA (paiement sans contact au point de vente) autorise les PSP à ne pas appliquer l'authentification forte lorsque :\na) le montant individuel de l'opération ne dépasse pas 50 EUR. 40 EUR respecte ce plafond ; et\nb) le montant cumulé des précédents paiements sans contact effectués avec l'instrument depuis la dernière authentification forte ne dépasse pas 150 EUR ; ou\nc) le nombre de paiements sans contact consécutifs depuis la dernière authentification forte ne dépasse pas cinq.\n\nLa dérogation suppose aussi le respect des exigences de l'article 2 (mécanismes de surveillance des opérations).\n\nConséquences pratiques :\n- Le seuil unitaire n'est pas le seul critère. Si le cumul de 150 EUR ou le compteur de cinq opérations consécutives est atteint, le PSP doit demander une authentification forte, par exemple la saisie du code PIN, même pour 40 EUR.\n- Le PSP de l'émetteur reste libre d'exiger l'authentification forte, par exemple selon sa politique de risque ou si la surveillance détecte une anomalie.\n- À ne pas confondre avec les paiements électroniques à distance (achats en ligne, article 16). Le seuil y est de 30 EUR, avec un cumul de 100 EUR ou cinq opérations. Ces seuils sont plus prudents car le payeur n'est pas physiquement présent (considérant 12).\n\nLe considérant 11 justifie cette dérogation : elle favorise des paiements conviviaux et à faible risque, tout en encadrant le nombre ou la valeur des opérations consécutives sans authentification forte.",
+    "answer_references": [
+      [
+        "RTS-SCA-art-11#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-rct-11#0",
+        0.8
+      ],
+      [
+        "RTS-SCA-rct-12#0",
+        0.5
+      ],
+      [
+        "RTS-SCA-art-16#0",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id": "q02-aisp-refresh-frequency",
+    "question": "Mon agrégateur de comptes peut-il rafraîchir mes soldes toutes les heures sans me redemander de m'authentifier ?",
+    "note": "Two correct passages: article 36(5) caps unprompted access at four times per 24 hours, article 10 grants the authentication exemption for account information. Article 36(5) alone decides the 'non' (the audit's claim that both are required was rejected: hourly unprompted refresh exceeds 4/24h regardless of authentication). Audit nuances applied: 36(5) has two outs — spontaneous user requests are uncapped, and a higher frequency can be agreed with the user's consent; and the article 10 exemption is a permission, not an obligation. Neither 'agrégateur' nor 'rafraîchir' appears anywhere in the corpus.",
+    "query_references": [
+      [
+        "RTS-SCA-art-36#1",
+        0.47009706497192383
+      ],
+      [
+        "RTS-SCA-art-10#0",
+        0.4865814584417435
+      ],
+      [
+        "RTS-SCA-rct-10#0",
+        0.4886106987545499
+      ],
+      [
+        "RTS-SCA-art-14#0",
+        0.5352720320224762
+      ],
+      [
+        "RTS-SCA-rct-17#0",
+        0.5527842342853546
+      ]
+    ],
+    "answer": "Pas automatiquement : cela dépend de qui déclenche la consultation et de ce qui a été convenu.\n\n1) Fréquence des rafraîchissements\n- Si vous ouvrez vous-même l'application et demandez vos soldes, l'agrégateur (prestataire de services d'information sur les comptes, PSIC) peut interroger votre banque à chaque demande (art. 36 §5 a).\n- S'il rafraîchit en arrière-plan sans action de votre part, il est limité à 4 accès maximum par période de 24 heures (art. 36 §5 b). Un rafraîchissement toutes les heures (24 par jour) dépasse cette limite. Il n'est possible que si une fréquence plus élevée a été convenue entre l'agrégateur et votre banque, avec votre consentement.\n\n2) Ré-authentification (authentification forte, SCA)\n- La consultation du solde et des opérations des 90 derniers jours, sans divulgation de données de paiement sensibles, est considérée comme à faible risque. La banque peut donc ne pas exiger de SCA à chaque accès (considérant 10, art. 10 §1).\n- La SCA reste toutefois obligatoire dans deux cas (art. 10 §2) :\n  - lors du premier accès ;\n  - lorsque plus de 90 jours se sont écoulés depuis le dernier accès aux opérations avec SCA.\n- En pratique, vous devrez donc vous ré-authentifier périodiquement.\n- Il s'agit d'une faculté pour la banque, pas d'une obligation : elle peut choisir d'appliquer la SCA à tout moment (considérant 17).\n\n3) Consentement\nL'agrégateur ne peut obtenir que les informations indispensables à son service, et uniquement avec votre consentement. Ce consentement peut prendre la forme d'un mandat couvrant les comptes désignés dans votre contrat (considérant 10).\n\nEn résumé :\n- Les rafraîchissements horaires automatiques ne sont pas permis par défaut. Ils exigent un accord entre l'agrégateur et la banque, avec votre consentement.\n- Ils peuvent se faire sans SCA à chaque fois, mais une SCA périodique (au moins tous les 90 jours selon le texte cité) reste nécessaire.\n- Votre banque garde la possibilité d'exiger la SCA plus souvent.\n\nÀ noter : le règlement modificatif (UE) 2022/2360 a depuis instauré un régime spécifique pour les accès via un PSIC, avec un renouvellement de la SCA tous les 180 jours. Ce texte ne figure pas parmi les références fournies.",
+    "answer_references": [
+      [
+        "RTS-SCA-art-36#1",
+        5.0
+      ],
+      [
+        "RTS-SCA-art-10#0",
+        10.0
+      ],
+      [
+        "RTS-SCA-rct-10#0",
+        10.0
+      ],
+      [
+        "RTS-SCA-rct-17#0",
+        17.0
+      ]
+    ]
+  },
+  {
+    "id": "q03-stolen-card-liability",
+    "question": "Combien reste à la charge du client si sa carte est volée et utilisée avant qu'il fasse opposition ?",
+    "note": "The article says 'payeur', 'instrument de paiement perdu ou volé'; the question says 'client', 'carte', 'opposition' — overlap is thin but real ('volée'/'volé'), the earlier 'no shared vocabulary' claim was overstated. Audit nuance applied: 50 EUR is a CEILING, not the answer — zero if the loss was undetectable or if the provider did not require SCA (74(2)), everything in case of fraud or gross negligence. Two decoys of different kinds: article 11 also contains '50 EUR' (a numeric lure), and recital 71 answers correctly on substance but carries no normative value — excluding it is a citation-policy choice (recitals are filtered from the citable set), distinct from retrieval quality.",
+    "query_references": [
+      [
+        "DSP2-rct-71#0",
+        0.4218126032575801
+      ],
+      [
+        "DSP2-art-74#0",
+        0.4291122299961816
+      ],
+      [
+        "DSP2-art-69#0",
+        0.4995768070220805
+      ],
+      [
+        "RTS-SCA-anx-1#0",
+        0.501832634101345
+      ],
+      [
+        "DSP2-art-73#0",
+        0.5106634935143393
+      ]
+    ],
+    "answer": "En principe, le client supporte au maximum 50 EUR des pertes liées aux opérations non autorisées effectuées avec sa carte volée avant qu'il ne fasse opposition (art. 74, §1, 1er alinéa DSP2). Le reste doit être remboursé par sa banque, immédiatement et au plus tard à la fin du premier jour ouvrable suivant, avec une date de valeur qui n'est pas postérieure à celle du débit (art. 73, §1).\n\nCette franchise de 50 EUR ne s'applique pas, et le client ne paie donc rien, dans plusieurs cas :\n- le vol ne pouvait pas être détecté par le client avant le paiement, sauf s'il a agi frauduleusement (art. 74, §1, a) ;\n- la perte est due à des actes ou à une carence d'un salarié, d'un agent ou d'une succursale de la banque, ou d'un prestataire auquel elle a externalisé ses activités (art. 74, §1, b) ;\n- la banque n'a pas exigé d'authentification forte, sauf fraude du client (art. 74, §2) ;\n- la banque ne fournit pas de moyen permettant de faire opposition à tout moment, sauf fraude du client (art. 74, §3, 2e alinéa).\n\nÀ l'inverse, le client supporte la totalité des pertes, sans plafond, s'il a agi frauduleusement. C'est aussi le cas s'il a manqué, intentionnellement ou par négligence grave, à ses obligations de l'article 69 : préserver la sécurité de ses données de sécurité personnalisées et signaler sans tarder le vol (art. 74, §1, 3e alinéa). Les États membres peuvent toutefois réduire cette responsabilité en l'absence de fraude ou de manquement intentionnel.\n\nAprès l'opposition, le client ne supporte plus aucune conséquence financière, sauf fraude de sa part (art. 74, §3).\n\nLe considérant 71 justifie ce plafond de 50 EUR : un montant très limité incite à signaler rapidement le vol tout en garantissant un niveau élevé de protection.",
+    "answer_references": [
+      [
+        "DSP2-art-74#0",
+        1.0
+      ],
+      [
+        "DSP2-art-73#0",
+        0.8
+      ],
+      [
+        "DSP2-art-69#0",
+        0.7
+      ],
+      [
+        "DSP2-rct-71#0",
+        0.7
+      ]
+    ]
+  },
+  {
+    "id": "q04-initial-capital-money-remitter",
+    "question": "Je monte une société qui fera uniquement de la transmission de fonds, quel capital minimum me faut-il au moment de l'agrément ?",
+    "note": "Audit correction applied: article 7(a) gives 20 000 EUR for 'le service visé à l'annexe I, point 6' WITHOUT naming it — only annexe I says point 6 is 'les transmissions de fonds'. Both passages are required (expected_mode all); answering from article 7 alone means the model used external knowledge for the mapping. The decoys are the two sibling own-funds articles (article 8 floor rule, article 9 calculation methods).",
+    "query_references": [
+      [
+        "DSP2-art-7#0",
+        0.41169638842875644
+      ],
+      [
+        "DSP2-art-9#0",
+        0.5171794901597188
+      ],
+      [
+        "DSP2-rct-34#0",
+        0.521864104548708
+      ],
+      [
+        "DSP2-rct-31#0",
+        0.5291128123864025
+      ],
+      [
+        "DSP2-rct-9#0",
+        0.5560221341894531
+      ]
+    ],
+    "answer": "Si votre société fournit uniquement le service de transmission de fonds, elle doit détenir, au moment de l'agrément, un capital initial d'au moins 20 000 EUR. Ce capital ne doit à aucun moment descendre sous ce seuil (article 7, point a).\n\nPrécisions utiles :\n\n1. **Rattachement à l'annexe I, point 6.** L'article 7, point a), vise l'établissement qui « ne fournit que le service de paiement visé à l'annexe I, point 6 ». Dans la DSP2, ce point 6 correspond à la transmission de fonds. Le texte de l'annexe ne figure pas dans les extraits fournis. Le considérant (9) décrit ce service comme un service de paiement simple, généralement basé sur des espèces remises par un payeur et transmises à un bénéficiaire ou à son prestataire. Il peut aussi couvrir le règlement de factures chez des commerçants, sauf si l'autorité compétente le qualifie autrement.\n\n2. **Composition du capital.** Le capital initial doit être constitué d'un ou plusieurs des éléments visés à l'article 26, paragraphe 1, points a) à e), du règlement (UE) n° 575/2013, c'est-à-dire des fonds propres de base de qualité (article 7).\n\n3. **Exigence d'exclusivité.** Le seuil de 20 000 EUR ne vaut que si la transmission de fonds est votre seul service. Si vous ajoutez d'autres services, le seuil augmente :\n- 50 000 EUR pour le service de l'annexe I, point 7 ;\n- 125 000 EUR pour l'un des services des points 1 à 5.\n\nLe considérant (34) explique cette logique : le capital initial est proportionné au risque de chaque service.\n\n4. **Fonds propres permanents.** Au-delà de l'agrément, l'article 9 exige que vous déteniez à tout moment des fonds propres calculés selon la méthode A, B ou C retenue par l'autorité compétente. Seuls les établissements limités aux points 7 et/ou 8 en sont exemptés, ce qui n'est pas votre cas. Le montant exigé sera le plus élevé entre ce calcul et le capital initial de l'article 7. Par exemple, la méthode A fixe ce montant à 10 % des frais généraux fixes, prévus dans votre plan d'affaires la première année.\n\nVérifiez également la transposition nationale et les attentes de votre autorité compétente (en France, l'ACPR).",
+    "answer_references": [
+      [
+        "DSP2-art-7#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-9#0",
+        0.8
+      ],
+      [
+        "DSP2-art-9#0",
+        0.7
+      ],
+      [
+        "DSP2-rct-34#0",
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "q05-safeguarding-client-funds",
+    "question": "Un établissement de paiement a-t-il le droit de placer l'argent reçu de ses clients sur son compte courant, avec sa propre trésorerie ?",
+    "note": "Audit nuance applied: article 10(1) offers two ALTERNATIVE routes — (a) never commingle, separate account or low-risk assets, or (b) insurance or comparable guarantee. The no-mixing rule lives in (a) only, so the faithful answer is 'non sous l'option cantonnement, sauf couverture par assurance ou garantie comparable'. 'Trésorerie' and 'compte courant' do not appear in the text. Decoy 18 (payment accounts used exclusively for payment transactions) answers an adjacent question in the same register.",
+    "query_references": [
+      [
+        "DSP2-rct-37#0",
+        0.38019332165877306
+      ],
+      [
+        "DSP2-art-10#0",
+        0.3860078589906817
+      ],
+      [
+        "DSP2-art-18#0",
+        0.3992092849709308
+      ],
+      [
+        "DSP2-rct-39#0",
+        0.4347517645950879
+      ],
+      [
+        "DSP2-rct-85#0",
+        0.43557001842348486
+      ]
+    ],
+    "answer": "Non. Un établissement de paiement n'a pas le droit de mélanger les fonds reçus de ses clients avec sa propre trésorerie sur son compte courant.\n\n**1. Principe de séparation (cantonnement)**\nLe considérant 37 pose le principe : les fonds des utilisateurs de services de paiement doivent être séparés des fonds des établissements de paiement. L'article 10, paragraphe 1, point a), le traduit en obligation : les fonds reçus des utilisateurs, ou via un autre prestataire, pour l'exécution d'opérations de paiement (services de l'annexe I, points 1 à 6) « ne sont jamais mélangés » avec les fonds d'autres personnes physiques ou morales que les utilisateurs pour le compte desquels ils sont détenus. Cela inclut l'établissement lui-même.\n\n**2. Dépôt sur un compte distinct au-delà de J+1 ouvré**\nSi, à la fin du jour ouvrable suivant leur réception, les fonds n'ont pas encore été remis au bénéficiaire ou virés à un autre prestataire, l'établissement doit :\n- soit les déposer sur un compte distinct auprès d'un établissement de crédit ;\n- soit les investir en actifs à faible risque, liquides et sûrs, définis par les autorités compétentes.\n\nCes fonds sont alors soustraits aux recours des autres créanciers de l'établissement, notamment en cas d'insolvabilité. Un mélange avec la trésorerie propre rendrait cette protection inopérante.\n\n**3. Alternative : assurance ou garantie**\nL'article 10, paragraphe 1, point b), permet de remplacer le cantonnement par une police d'assurance ou une garantie comparable. Elle doit être émise par un assureur ou un établissement de crédit extérieur au groupe. Elle doit couvrir un montant équivalent à celui qui aurait été cantonné et être payable en cas de défaillance de l'établissement.\n\n**4. Comptes de paiement à usage exclusif**\nL'article 18, paragraphe 2, et le considérant 39 prévoient que l'établissement qui fournit des services de paiement ne peut détenir que des comptes de paiement utilisés exclusivement pour des opérations de paiement.\n\n**5. Fonds non utilisables pour son propre compte**\nL'article 18 renforce cette logique :\n- paragraphes 3 et 5 : ces fonds ne constituent pas des dépôts, et l'établissement ne peut pas recevoir de dépôts ;\n- paragraphe 4, point c) : il ne peut pas octroyer de crédit sur la base des fonds reçus ou détenus pour exécuter des opérations de paiement.\n\n**6. Fonds à usage mixte**\nSelon l'article 10, paragraphe 2, lorsque des fonds servent en partie à de futures opérations de paiement et en partie à d'autres services, la part destinée aux paiements reste soumise aux exigences de protection. Elle peut être estimée de manière représentative si l'État membre l'autorise.\n\n**Conclusion :** placer les fonds clients sur le compte courant de l'établissement, avec sa propre trésorerie, constitue un manquement aux exigences de protection des fonds. Il est contraire à l'article 10 et au considérant 37 de la DSP2, sauf si une couverture par assurance ou garantie conforme à l'article 10, paragraphe 1, point b), a été mise en place. Même dans ce cas, les comptes de paiement doivent rester à usage exclusif des opérations de paiement, conformément à l'article 18, paragraphe 2.",
+    "answer_references": [
+      [
+        "DSP2-art-10#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-37#0",
+        1.0
+      ],
+      [
+        "DSP2-art-18#0",
+        0.8
+      ],
+      [
+        "DSP2-rct-39#0",
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "q06-authorisation-decision-deadline",
+    "question": "Ma demande d'agrément d'établissement de paiement est complète, dans quel délai l'autorité doit-elle rendre sa décision ?",
+    "note": "Answer: three months from the complete application (article 12). Decoy 28#1 contains the very same phrase 'délai de trois mois' but for the passporting decision — a pure phrase lure. Decoy 5 lists what the application contains, not when it is answered. Audited OK.",
+    "query_references": [
+      [
+        "DSP2-art-12#0",
+        0.29282671213150024
+      ],
+      [
+        "DSP2-art-5#3",
+        0.4055928587913513
+      ],
+      [
+        "DSP2-art-11#1",
+        0.4104358974229064
+      ],
+      [
+        "DSP2-art-28#0",
+        0.41150426864624023
+      ],
+      [
+        "DSP2-art-13#0",
+        0.41209685802459717
+      ]
+    ],
+    "answer": "Selon l'article 12 de la DSP2, l'autorité compétente doit vous informer de l'acceptation ou du refus de l'agrément dans un délai de trois mois.\n\nCe délai court à compter de :\n- la réception de la demande, si celle-ci est complète dès son dépôt ;\n- la réception de l'ensemble des informations nécessaires à la décision, si la demande initiale était incomplète.\n\nPuisque votre dossier est complet, le délai de trois mois court en principe à partir de la date à laquelle l'autorité a reçu votre demande. Si des pièces ont été transmises après le dépôt initial, il court à partir de la réception du dernier élément.\n\nEn cas de refus, l'autorité est tenue de motiver sa décision (article 12).\n\nSi l'agrément est accordé, il est valable dans tous les États membres. Il vous permet de fournir les services de paiement couverts dans toute l'Union, en libre prestation de services ou en liberté d'établissement (article 11, paragraphe 9). Pour exercer dans un autre État membre, vous devrez toutefois suivre la procédure de notification prévue à l'article 28.",
+    "answer_references": [
+      [
+        "DSP2-art-12#0",
+        1.0
+      ],
+      [
+        "DSP2-art-11#1",
+        0.4
+      ],
+      [
+        "DSP2-art-28#0",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id": "q07-withdrawal-after-inactivity",
+    "question": "Nous avons cessé notre activité de paiement depuis huit mois, l'autorité peut-elle nous retirer notre agrément ?",
+    "note": "Audit reformulation applied: article 13(1)(a) holds TWO deadlines — twelve months for never using the authorisation, six months for ceased activity. The original wording ('aucun paiement depuis huit mois') was ambiguous between the two and flipped the answer; 'cessé notre activité' pins the six-month branch, so eight months qualifies. Decoy 16 (maintien de l'agrément) is the title-level lure; decoy 23 mentions suspension/withdrawal as a supervision power without the six-month condition.",
+    "query_references": [
+      [
+        "DSP2-art-13#0",
+        0.32309120893478394
+      ],
+      [
+        "DSP2-art-14#0",
+        0.5014837684015916
+      ],
+      [
+        "DSP2-art-109#0",
+        0.5047377347946167
+      ],
+      [
+        "DSP2-art-11#1",
+        0.5065200181758407
+      ],
+      [
+        "DSP2-art-23#0",
+        0.5103411072289274
+      ]
+    ],
+    "answer": "Oui. L'article 13, paragraphe 1, point a), de la DSP2 permet expressément à l'autorité compétente de retirer l'agrément d'un établissement de paiement qui « a cessé d'exercer son activité pendant une période supérieure à six mois ». Avec huit mois d'inactivité, vous avez dépassé ce seuil. Vous entrez donc dans un cas de retrait possible.\n\nQuatre points sont à noter :\n\n1. **Une faculté, pas une obligation.** Le texte indique que l'autorité « peut » retirer l'agrément. Le retrait n'est pas automatique. L'autorité dispose de ce pouvoir dans le cadre de ses missions de surveillance (article 23, paragraphe 1, point d), qui renvoie à l'article 13).\n\n2. **Caducité possible selon le droit national.** L'État membre peut prévoir que, dans ce cas, l'agrément devient caduc plutôt que retiré (article 13, paragraphe 1, point a), in fine). Il faut donc vérifier la transposition nationale applicable : votre agrément pourrait être caduc de plein droit, sans décision de l'autorité.\n\n3. **Garanties procédurales.** Si l'autorité décide de retirer l'agrément, elle doit motiver sa décision et vous en informer (article 13, paragraphe 2).\n\n4. **Publicité du retrait.** Le retrait est rendu public, notamment par inscription dans le registre public (articles 13, paragraphe 3, et 14, paragraphe 3). Les raisons du retrait sont communiquées à l'ABE (article 14, paragraphe 4).\n\nEn pratique, si vous souhaitez conserver votre agrément, il est conseillé de prendre contact avec votre autorité compétente. Vous pourrez lui expliquer les raisons de l'interruption et, le cas échéant, présenter un plan de reprise d'activité. Il faudra aussi démontrer que vous remplissez toujours les conditions d'octroi, car le non-respect de ces conditions constitue un autre motif de retrait (article 13, paragraphe 1, point c)).",
+    "answer_references": [
+      [
+        "DSP2-art-13#0",
+        1.0
+      ],
+      [
+        "DSP2-art-23#0",
+        0.6
+      ],
+      [
+        "DSP2-art-14#0",
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "q08-small-volume-exemption",
+    "question": "Une société qui exécute en moyenne 2 millions d'euros de paiements par mois peut-elle éviter la procédure d'agrément complète ?",
+    "note": "Article 32: Member States MAY exempt below a limit THEY set, capped at 3 000 000 EUR monthly average — so 2 M is under the ceiling but the national limit can be lower, and condition (b) (no money-laundering or financial-crime convictions among managers) applies too (audit nuances applied). The faithful answer is 'possible, pas de droit'. Decoy 37 carries a 1 000 000 EUR threshold (numeric lure) that governs the limited-network notification, a different regime. Decoy 33 is the sibling exemption for AISPs only.",
+    "query_references": [
+      [
+        "DSP2-art-32#0",
+        0.46588565510851954
+      ],
+      [
+        "DSP2-rct-106#0",
+        0.5708745718002288
+      ],
+      [
+        "DSP2-rct-31#0",
+        0.575160902700206
+      ],
+      [
+        "DSP2-art-37#0",
+        0.5776382936454829
+      ],
+      [
+        "DSP2-art-11#0",
+        0.5785166276385403
+      ]
+    ],
+    "answer": "Oui, potentiellement, mais sous conditions et sans que ce soit un droit automatique.\n\n1. Principe : toute entreprise souhaitant fournir des services de paiement doit obtenir l'agrément d'établissement de paiement avant de commencer son activité, sauf si elle bénéficie d'une dérogation au titre des articles 32 ou 33 (art. 11 §1). Il est par ailleurs interdit de fournir des services de paiement sans être prestataire de services de paiement ou sans être expressément exclu du champ de la directive (art. 37 §1).\n\n2. Dérogation « petit établissement de paiement » (art. 32) : les États membres peuvent exempter, ou autoriser leurs autorités compétentes à exempter, tout ou partie de la procédure et des conditions d'agrément. Les conditions cumulatives sont les suivantes :\n- Services visés : uniquement ceux de l'annexe I, points 1 à 6. Les services d'initiation de paiement et d'information sur les comptes en sont donc exclus.\n- Seuil : la moyenne mensuelle de la valeur totale des opérations de paiement exécutées sur les 12 mois précédents, agents inclus, ne doit pas dépasser la limite fixée par l'État membre. Cette limite ne peut en aucun cas excéder 3 000 000 EUR. Pour une société qui démarre, le critère s'apprécie au regard du plan d'affaires, que l'autorité peut demander d'ajuster.\n- Honorabilité : aucun dirigeant ou responsable de l'activité ne doit avoir été condamné pour blanchiment, financement du terrorisme ou autre délit financier.\n\nAvec 2 M€ par mois en moyenne, la société respecte le plafond européen de 3 M€. Mais tout dépend de la transposition nationale : l'État membre peut ne pas prévoir la dérogation, ou fixer un seuil inférieur à 2 M€. Il faut donc vérifier le seuil applicable dans l'État concerné.\n\n3. Ce qui reste exigé même en cas de dérogation :\n- Enregistrement : la dérogation ne dispense pas des articles 14, 15, 22, 24, 25 et 26, ce qui inclut l'inscription au registre.\n- Localisation : l'administration centrale ou le lieu de résidence doit se trouver dans l'État membre où l'activité est effectivement exercée (art. 32 §2).\n- Statut et passeport : l'entité est traitée comme un établissement de paiement, mais sans bénéficier des articles 28 à 30, donc sans passeport européen (art. 32 §3).\n- Activités : l'État membre peut restreindre les activités autorisées (art. 32 §4).\n- Lutte anti-blanchiment : les obligations LCB-FT restent pleinement applicables (art. 32 §6).\n- Suivi des conditions : la société doit informer l'autorité de tout changement affectant les conditions. Si celles-ci ne sont plus remplies, par exemple en cas de dépassement du seuil, elle doit demander l'agrément complet dans un délai de 30 jours calendaires (art. 32 §5).\n\n4. Le seuil de 1 M€ de l'article 37 §2 ne concerne pas cette situation. Il s'agit d'une simple obligation de notification pour les activités exclues au titre des réseaux limités (art. 3, point k), et non d'un seuil de dérogation à l'agrément.\n\nEn résumé : à 2 M€ par mois, la société peut éviter tout ou partie de l'agrément complet si l'État membre a mis en œuvre la dérogation de l'article 32 avec un seuil au moins égal à ce volume. Elle doit aussi fournir uniquement des services des points 1 à 6 de l'annexe I et satisfaire la condition d'honorabilité. En contrepartie, elle reste soumise à l'enregistrement et à la LCB-FT, et ne dispose pas du passeport européen.",
+    "answer_references": [
+      [
+        "DSP2-art-32#0",
+        1.0
+      ],
+      [
+        "DSP2-art-11#0",
+        1.0
+      ],
+      [
+        "DSP2-art-37#0",
+        0.4
+      ],
+      [
+        "DSP2-rct-106#0",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id": "q09-bank-account-refusal",
+    "question": "La banque refuse d'ouvrir un compte à mon établissement de paiement, peut-elle le faire sans aucune justification ?",
+    "note": "The key lexical gap is 'banque' vs 'établissement de crédit' (though 'refus', 'compte' and 'établissement de paiement' do overlap — the earlier 'no shared vocabulary' claim was overstated, audit nuance applied). Answer: access must be objective, non-discriminatory, proportionate, and the reasons for refusal go to the COMPETENT AUTHORITY, not to the applicant. Decoy 35 is doubly treacherous: sibling subject (payment systems) AND it states the opposite recipient ('communique au prestataire demandeur les raisons') — an answer sourced on it gets the addressee wrong. Decoy 68 is also a 'refus d'accès' but from an ASPSP to a TPP.",
+    "query_references": [
+      [
+        "DSP2-art-36#0",
+        0.32246118783950806
+      ],
+      [
+        "DSP2-rct-39#0",
+        0.42529589828301284
+      ],
+      [
+        "DSP2-art-68#0",
+        0.45661166568924894
+      ],
+      [
+        "DSP2-art-35#0",
+        0.4579234719276428
+      ],
+      [
+        "DSP2-art-11#1",
+        0.46930985061257613
+      ]
+    ],
+    "answer": "Non, pas totalement. La DSP2 n'impose pas à la banque d'accepter systématiquement l'ouverture du compte, mais elle encadre strictement son refus.\n\n1. **Le principe : un accès objectif, non discriminatoire et proportionné**\n- L'article 36 de la DSP2 oblige les États membres à veiller à ce que les établissements de paiement aient un accès objectif, non discriminatoire et proportionné aux services de comptes de paiement des établissements de crédit.\n- Cet accès doit être suffisamment étendu pour leur permettre de fournir leurs services de manière efficace et sans entraves.\n- Le considérant 39 rappelle pourquoi : il est indispensable que les prestataires de services de paiement puissent ouvrir et détenir des comptes auprès d'établissements de crédit. L'accès peut être élémentaire, mais il doit toujours permettre à l'établissement de fournir ses services sans se heurter à des obstacles.\n- Un refus arbitraire, discriminatoire ou disproportionné n'est donc pas conforme à l'esprit et à la lettre de la directive.\n\n2. **L'obligation de motivation : envers l'autorité compétente, pas envers vous**\n- L'article 36 prévoit que la banque doit communiquer les raisons de tout refus à l'autorité compétente (en France, l'ACPR).\n- Elle ne peut donc pas refuser « sans aucune justification ». Elle doit motiver son refus, même si la directive n'impose pas, à ce titre, de vous communiquer directement ces motifs.\n- C'est une différence avec l'article 35, relatif à l'accès indirect aux systèmes de paiement désignés : le participant doit y communiquer les raisons du refus au prestataire demandeur lui-même.\n\n3. **Ce que vous pouvez faire concrètement**\n- Demander à la banque les motifs de son refus. Elle n'y est pas tenue envers vous par l'article 36, mais elle peut les fournir.\n- Signaler la situation à l'autorité compétente. Celle-ci reçoit les motifs du refus et peut apprécier s'il est objectif et proportionné, par exemple au regard de considérations de lutte contre le blanchiment ou de risque.\n- Vérifier la transposition nationale. En droit français, l'article L. 312-23 du Code monétaire et financier transpose l'article 36 et peut préciser les modalités, y compris les éventuels recours. Ce point dépasse les textes cités ici et mérite d'être vérifié.\n\n**En résumé :** la banque peut refuser, mais seulement pour des raisons objectives, non discriminatoires et proportionnées. Elle doit en outre obligatoirement communiquer ses motifs à l'autorité compétente. Un refus sans justification n'est donc pas conforme à la DSP2.",
+    "answer_references": [
+      [
+        "DSP2-art-36#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-39#0",
+        1.0
+      ],
+      [
+        "DSP2-art-35#0",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id": "q10-eu-passport",
+    "question": "Agréée comme établissement de paiement en France, mon entreprise veut proposer ses services de paiement en Allemagne : faut-il un nouvel agrément ou une simple formalité ?",
+    "note": "Two correct passages, either one carries the core answer: article 11(9) states the authorisation is valid in all Member States, article 28 gives the notification procedure through the home authority. Audit applied: 'comme établissement de paiement' added (credit institutions follow another regime), and 28#1 (the decision step and start date of the same procedure) is acceptable. The decoys are the next articles in the same chapter (supervision of passported activity, non-compliance measures).",
+    "query_references": [
+      [
+        "DSP2-art-28#0",
+        0.35825570127299555
+      ],
+      [
+        "DSP2-rct-36#0",
+        0.3818203351711783
+      ],
+      [
+        "DSP2-art-11#0",
+        0.40630401297759433
+      ],
+      [
+        "DSP2-art-11#1",
+        0.4063345724641103
+      ],
+      [
+        "DSP2-rct-26#0",
+        0.40692968285921594
+      ]
+    ],
+    "answer": "Pas besoin d'un nouvel agrément : il s'agit d'une procédure de notification, dite « passeport européen ».\n\n**1. Principe : l'agrément français vaut pour toute l'Union**\nL'agrément obtenu en France est valable dans tous les États membres. Il vous autorise à fournir en Allemagne les services de paiement couverts par cet agrément, de deux façons possibles :\n- en libre prestation de services (LPS) ;\n- en liberté d'établissement, via une succursale ou un agent (art. 11, §9).\n\nC'est la logique de l'agrément unique, soumis aux mêmes conditions dans toute l'Union (considérant 26). Seuls les services déjà couverts par votre agrément français peuvent être passeportés. Pour un service non couvert, il faut d'abord faire étendre l'agrément en France.\n\n**2. La formalité : notifier l'autorité de votre pays d'origine (art. 28)**\nVous ne vous adressez pas directement au régulateur allemand (BaFin). Vous transmettez à l'autorité compétente française (l'ACPR) les informations suivantes :\n- votre nom, votre adresse et votre numéro d'agrément ;\n- l'État visé, ici l'Allemagne ;\n- les services de paiement envisagés ;\n- si vous recourez à un agent : les informations de l'article 19, §1 ;\n- si vous ouvrez une succursale : les informations de l'article 5, §1, points b) et e), la structure organisationnelle de la succursale et l'identité de ses dirigeants ;\n- le cas échéant, l'externalisation de fonctions opérationnelles en Allemagne.\n\n**3. Déroulement et délais**\n- L'ACPR transmet le dossier à la BaFin dans un délai d'un mois suivant la réception d'un dossier complet.\n- La BaFin dispose ensuite d'un mois pour évaluer le dossier. Elle communique ses informations pertinentes, notamment tout motif raisonnable de préoccupation en matière de blanchiment de capitaux ou de financement du terrorisme lié à un agent ou à une succursale.\n- Si l'évaluation de l'ACPR est défavorable, compte tenu notamment de ces informations, elle refuse d'enregistrer l'agent ou la succursale, ou révoque l'enregistrement déjà fait.\n\nComptez donc environ deux mois à partir d'un dossier complet. En pratique, attendez la confirmation de l'enregistrement avant de démarrer l'activité.\n\n**4. Point de vigilance**\nVous devez continuer d'exercer au moins une partie de votre activité de paiement en France, où se trouvent votre siège statutaire et votre administration centrale (art. 11, §3 et considérant 36). Le passeport ne permet pas de déplacer toute l'activité vers l'Allemagne tout en conservant l'agrément français.",
+    "answer_references": [
+      [
+        "DSP2-art-11#1",
+        9.0
+      ],
+      [
+        "DSP2-rct-26#0",
+        26.0
+      ],
+      [
+        "DSP2-art-28#0",
+        28.0
+      ],
+      [
+        "DSP2-art-11#0",
+        11.0
+      ],
+      [
+        "DSP2-rct-36#0",
+        36.0
+      ]
+    ]
+  },
+  {
+    "id": "q11-record-retention",
+    "question": "Pendant combien de temps un établissement de paiement doit-il conserver ses enregistrements ?",
+    "note": "Answer: at least five years (article 21, one short paragraph — also a test of whether tiny chunks surface). Both decoys are duration lures: article 70 has 'dix-huit mois' (proof of notification), article 71 has 'treize mois' (dispute window). Audited OK.",
+    "query_references": [
+      [
+        "DSP2-art-21#0",
+        0.2399564158903481
+      ],
+      [
+        "RTS-SCA-art-29#0",
+        0.44372561909403585
+      ],
+      [
+        "RTS-SCA-art-21#0",
+        0.4510572611025222
+      ],
+      [
+        "DSP2-rct-57#0",
+        0.4513733983039856
+      ],
+      [
+        "RTS-SCA-art-33#0",
+        0.4609302282333374
+      ]
+    ],
+    "answer": "Selon l'article 21 de la DSP2 (« Archivage »), les États membres exigent des établissements de paiement qu'ils conservent tous les enregistrements appropriés pendant au moins cinq ans, aux fins du titre II de la directive (régime d'agrément et de surveillance des établissements de paiement).\n\nPoints à retenir :\n- Il s'agit d'une durée minimale. Le droit national de transposition peut prévoir une durée plus longue.\n- Cette obligation s'applique sans préjudice de la directive (UE) 2015/849 (lutte contre le blanchiment de capitaux et le financement du terrorisme) et des autres dispositions pertinentes du droit de l'Union. Celles-ci peuvent imposer leurs propres durées de conservation, qui s'appliquent en parallèle.\n- D'autres textes imposent des obligations d'enregistrement complémentaires, sans fixer de durée spécifique dans les extraits fournis :\n  - l'article 29 des RTS-SCA exige la traçabilité de toutes les opérations de paiement et interactions (identifiant unique de session, enregistrement détaillé, horodatages synchronisés) ;\n  - l'article 21 des RTS-SCA impose l'enregistrement et le contrôle trimestriel des données de fraude pour pouvoir faire usage des dérogations à l'authentification forte ;\n  - l'article 33, paragraphe 5, point c), des RTS-SCA exige l'enregistrement des données consultées via l'interface de secours.\n- En pratique, ces enregistrements entrent dans le champ des « enregistrements appropriés » et doivent donc être conservés au moins cinq ans.",
+    "answer_references": [
+      [
+        "DSP2-art-21#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-art-29#0",
+        0.4
+      ],
+      [
+        "RTS-SCA-art-21#0",
+        0.3
+      ],
+      [
+        "RTS-SCA-art-33#0",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id": "q12-account-closure-fees",
+    "question": "Je veux clôturer le compte que j'ai ouvert il y a deux ans, la banque peut-elle me facturer des frais de résiliation ?",
+    "note": "Article 55(2): termination is free unless the contract has run less than six months — two years means free. The question itself contains 'résiliation', so the lexical bridge is direct (audit nuance applied: easier than first labelled, downgraded from medium). Decoy 54 is the sibling (contract modification), decoy 62 the general fees article.",
+    "query_references": [
+      [
+        "DSP2-rct-62#0",
+        0.47835981845855713
+      ],
+      [
+        "DSP2-art-55#0",
+        0.47864943997270215
+      ],
+      [
+        "DSP2-rct-65#0",
+        0.5190649021229198
+      ],
+      [
+        "DSP2-art-60#0",
+        0.5246554285698584
+      ],
+      [
+        "DSP2-art-62#0",
+        0.5410388112068176
+      ]
+    ],
+    "answer": "Non. Votre compte étant ouvert depuis deux ans, la banque ne peut pas vous facturer de frais de résiliation au titre de la DSP2.\n\n**Le principe : la résiliation est gratuite**\nL'article 55, paragraphe 2, prévoit que la résiliation du contrat-cadre n'entraîne aucun frais pour l'utilisateur. La seule exception vise les contrats en vigueur depuis moins de six mois. Même dans ce cas, les frais doivent être appropriés et correspondre aux coûts réels. Votre contrat ayant deux ans, cette exception ne s'applique pas.\n\nLe considérant (62) explique l'objectif : faciliter la mobilité des clients en leur permettant de changer de prestataire sans frais.\n\n**Préavis**\nVous pouvez résilier à tout moment (article 55, paragraphe 1). Si votre contrat prévoit un délai de préavis, celui-ci ne peut pas dépasser un mois.\n\n**Frais périodiques (cotisation de carte, frais de tenue de compte, etc.)**\nSelon l'article 55, paragraphe 4 :\n- ces frais ne sont dus qu'au prorata de la période écoulée jusqu'à la date de résiliation ;\n- s'ils ont été payés à l'avance, par exemple une cotisation annuelle de carte, la banque doit vous rembourser la part correspondant à la période restante.\n\n**Protection nationale possible**\nLes États membres peuvent prévoir des dispositions encore plus favorables aux utilisateurs (article 55, paragraphe 6). Il peut donc être utile de vérifier le droit national applicable. En France, par exemple, la clôture d'un compte de dépôt est gratuite.\n\n**En pratique**\nSi la banque vous réclame des frais de clôture, vous pouvez les contester en invoquant l'article 55, paragraphe 2, de la DSP2 (et sa transposition nationale). Vous pouvez aussi demander le remboursement au prorata des frais périodiques déjà payés.",
+    "answer_references": [
+      [
+        "DSP2-art-55#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-62#0",
+        1.0
+      ]
+    ]
+  },
+  {
+    "id": "q13-terms-change-notice",
+    "question": "Ma banque augmente ses tarifs, combien de temps à l'avance doit-elle me prévenir ?",
+    "note": "Answer: at the latest two months before the proposed date (article 54(1)), and silence can count as acceptance. The 54(2) immediate-change exception covers interest and exchange rates, not fees. Decoy 55(3) contains the same 'deux mois' as the provider-side termination notice — same figure, different meaning. Audited OK.",
+    "query_references": [
+      [
+        "DSP2-art-54#0",
+        0.43662253399952944
+      ],
+      [
+        "DSP2-rct-62#0",
+        0.4708365201950073
+      ],
+      [
+        "RTS-SCA-art-30#1",
+        0.4938324539015426
+      ],
+      [
+        "DSP2-art-60#0",
+        0.520424214550943
+      ],
+      [
+        "DSP2-art-76#0",
+        0.5278712825698417
+      ]
+    ],
+    "answer": "Selon la DSP2, une augmentation des tarifs constitue une modification du contrat-cadre (les frais font partie des informations et conditions prévues à l'article 52). L'article 54, paragraphe 1, impose à votre banque de vous proposer cette modification au plus tard deux mois avant la date prévue pour son entrée en vigueur. Elle doit le faire selon les modalités de l'article 51, paragraphe 1, c'est-à-dire sur papier ou sur un autre support durable.\n\nVos droits pendant ce délai :\n- Vous pouvez accepter ou refuser la modification avant sa date d'entrée en vigueur.\n- Si votre contrat le prévoit, votre silence vaut acceptation. Vous êtes réputé avoir accepté la modification si vous n'avez pas notifié votre refus avant cette date. La banque doit vous en informer expressément.\n- Si vous refusez, vous pouvez résilier votre contrat-cadre sans frais, avec effet à tout moment jusqu'à la date à laquelle la modification aurait été appliquée. La banque doit également vous informer de ce droit.\n\nUne exception concerne uniquement les taux d'intérêt ou de change (article 54, paragraphe 2). Ces modifications peuvent s'appliquer immédiatement et sans préavis dans deux cas :\n- le contrat le prévoit et elles reposent sur des taux de référence convenus ;\n- elles vous sont plus favorables.\n\nCette exception ne vise pas les frais et commissions. Une hausse de tarifs reste donc soumise au préavis de deux mois.\n\nPar ailleurs, en vertu de l'article 60, des frais liés à l'utilisation d'un instrument de paiement donné doivent vous être communiqués avant l'initiation de l'opération. Vous n'êtes tenu de les payer que si vous en connaissiez le montant total à ce moment-là.",
+    "answer_references": [
+      [
+        "DSP2-art-54#0",
+        1.0
+      ],
+      [
+        "DSP2-art-60#0",
+        0.4
+      ],
+      [
+        "DSP2-rct-62#0",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id": "q14-monthly-statement-fee",
+    "question": "Ma banque peut-elle me facturer la mise à disposition mensuelle, prévue au contrat, de la liste de mes paiements sortants ?",
+    "note": "Audit reformulation applied: the former wording ('relevé mensuel', 'édition') let decoy 58 be partially right (a statement also lists credits, where the client is payee) and brushed article 40(2) fees for off-contract channels. Now payer-side only and in-contract: article 57(2) makes the agreed monthly provision free for the payer (note 57(2) is a right the payer invokes, 57(3) a Member-State option), article 40(1) is the general no-fee rule. Decoy 58 is back to a clean payee-side mirror. Decoy 62(1) also bans information fees but for Title IV duties — only the title membership separates it from article 40, which the chunk does not show: a strong retrieval decoy, and a known blind spot for the generation judge.",
+    "query_references": [
+      [
+        "DSP2-rct-61#0",
+        0.3601025200103939
+      ],
+      [
+        "DSP2-art-40#0",
+        0.4077432994689524
+      ],
+      [
+        "DSP2-art-57#0",
+        0.41012484521789927
+      ],
+      [
+        "DSP2-art-58#0",
+        0.4215360111455918
+      ],
+      [
+        "DSP2-art-3#2",
+        0.4543846683020788
+      ]
+    ],
+    "answer": "Non. Il s'agit de vos paiements sortants : vous êtes donc le payeur, et c'est l'article 57 qui s'applique.\n\nCet article impose que tout contrat-cadre vous permette de demander la fourniture ou la mise à disposition périodique, au moins une fois par mois, des informations sur chaque opération débitée. Ces informations comprennent la référence, le montant, les frais, le taux de change et la date de valeur. Cette fourniture se fait gratuitement et selon des modalités qui vous permettent de stocker et de reproduire ces informations à l'identique (art. 57, §§1-2).\n\nCette gratuité est confirmée par deux textes :\n- l'article 40, §1 : le prestataire n'impute pas de frais pour fournir les informations prévues par ce titre ;\n- le considérant 61 : les informations ultérieures relatives aux opérations relevant d'un contrat-cadre doivent être fournies mensuellement et gratuitement.\n\nDes frais ne sont possibles que dans un cas précis (art. 40, §§2-3). Il faut que les informations soient supplémentaires, plus fréquentes que le rythme mensuel, ou transmises par d'autres moyens que ceux prévus au contrat. Il faut aussi qu'elles soient fournies à votre demande et sur accord commun. Ces frais doivent alors rester raisonnables et correspondre aux coûts réels de la banque.\n\nUn relevé mensuel prévu au contrat n'entre pas dans ce cas : il ne peut donc pas vous être facturé. Par ailleurs, les États membres peuvent exiger un relevé mensuel gratuit sur papier ou sur un autre support durable (art. 57, §3). Il convient de vérifier la transposition nationale applicable.\n\nÀ noter : pour le bénéficiaire (art. 58, §2), le texte ne mentionne pas expressément la gratuité. En revanche, pour le payeur, elle est explicitement prévue.",
+    "answer_references": [
+      [
+        "DSP2-art-57#0",
+        1.0
+      ],
+      [
+        "DSP2-art-40#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-61#0",
+        0.8
+      ],
+      [
+        "DSP2-art-58#0",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id": "q15-card-surcharge",
+    "question": "Un commerçant en ligne ajoute 1 euro de frais quand je paie avec ma carte bancaire classique, en a-t-il le droit ?",
+    "note": "Audit nuance applied: on the corpus alone the answer is CONDITIONAL, and the judge must accept it as such — article 62(4) bans surcharging for instruments whose interchange fees are regulated by règlement 2015/751, but nothing in the corpus says a 'carte bancaire classique' is one of them (that mapping is external knowledge); otherwise 62(3) caps the surcharge at the payee's direct costs and 62(5) lets Member States ban it. The trap remains decoy 60, which reads as if surcharging were fine provided the payer is informed: 60 governs the information duty, 62 the right itself.",
+    "query_references": [
+      [
+        "DSP2-rct-66#0",
+        0.4049143081801305
+      ],
+      [
+        "DSP2-art-62#0",
+        0.4268245355382274
+      ],
+      [
+        "DSP2-rct-65#0",
+        0.4327042102813681
+      ],
+      [
+        "DSP2-art-60#0",
+        0.450280639512492
+      ],
+      [
+        "DSP2-rct-80#0",
+        0.46269233191242776
+      ]
+    ],
+    "answer": "En principe, non. Pour une carte bancaire « classique » de particulier (carte de débit ou de crédit consommateur CB, Visa ou Mastercard), le commerçant n'a pas le droit d'ajouter des frais.\n\n**L'interdiction de la surfacturation**\n\n- L'article 62, paragraphe 4, de la DSP2 impose aux États membres d'interdire au bénéficiaire (le commerçant) d'appliquer des frais pour l'utilisation des instruments de paiement dont les commissions d'interchange sont réglementées par le chapitre II du règlement (UE) 2015/751.\n- Ce règlement vise précisément les cartes de débit et de crédit grand public émises dans l'UE.\n- Le considérant 66 explique la raison de cette interdiction. La surfacturation crée de la confusion pour les consommateurs, notamment dans le commerce électronique. Les commerçants facturent souvent des frais bien supérieurs à leurs coûts réels. Or le plafonnement des commissions d'interchange rend cette pratique injustifiée.\n- La même interdiction vaut pour les virements et prélèvements SEPA (règlement (UE) n° 260/2012).\n\n**Les cas où des frais restent possibles**\n\nCes cas concernent des instruments non couverts par le règlement 2015/751, par exemple :\n- les cartes commerciales ou professionnelles ;\n- les cartes de réseaux tripartites, comme American Express ;\n- certains autres moyens de paiement.\n\nMême dans ces cas, trois conditions s'appliquent :\n- **Plafond des coûts** : les frais ne peuvent dépasser les coûts directs supportés par le commerçant pour cet instrument (art. 62, par. 3).\n- **Interdiction nationale possible** : les États membres peuvent interdire ou limiter encore davantage ces frais (art. 62, par. 5).\n- **Information préalable** : le commerçant doit vous informer des frais avant l'initiation du paiement. Vous n'êtes tenu de les payer que si vous connaissiez leur montant total avant ce moment (art. 60).\n\n**Ce que vous pouvez faire**\n\n- Demander au commerçant de supprimer ces frais ou de vous les rembourser.\n- À défaut, signaler la pratique aux autorités de protection des consommateurs (en France, la DGCCRF via SignalConso).\n- Contacter votre banque si nécessaire.\n\nAttention : si le commerçant est établi hors de l'Union, ces règles peuvent ne pas s'appliquer.",
+    "answer_references": [
+      [
+        "DSP2-art-62#0",
+        4.0
+      ],
+      [
+        "DSP2-rct-66#0",
+        0.0
+      ],
+      [
+        "DSP2-art-60#0",
+        0.0
+      ]
+    ]
+  },
+  {
+    "id": "q16-unauthorised-refund-deadline",
+    "question": "Une opération que je n'ai jamais autorisée est passée sur mon compte, sous quel délai ma banque doit-elle me rembourser ?",
+    "note": "Audit reformulation applied: the former 'opération frauduleuse' was wrong in law — article 73 covers UNAUTHORISED operations, and a payment the client was tricked into authorising is fraudulent yet authorised. Answer: immediately, at the latest by the end of the next business day, unless fraud is suspected and reported in writing to the national authority. The reformulation shares 'autorisée' with the article, so difficulty drops to easy. Decoy 74 is the sibling (payer liability, 50 EUR), decoy 77 offers 'dix jours ouvrables' — a deadline lure from authorised-transaction refunds.",
+    "query_references": [
+      [
+        "DSP2-art-77#0",
+        0.30674447932904714
+      ],
+      [
+        "DSP2-art-73#0",
+        0.3132336157649427
+      ],
+      [
+        "DSP2-art-71#0",
+        0.34017777381737335
+      ],
+      [
+        "DSP2-rct-71#0",
+        0.3532437857098789
+      ],
+      [
+        "DSP2-art-76#0",
+        0.3701115029983716
+      ]
+    ],
+    "answer": "Pour une opération que vous n'avez jamais autorisée, la DSP2 fixe un délai très court. Votre banque doit vous rembourser immédiatement après avoir pris connaissance de l'opération ou après que vous l'en avez informée, et au plus tard à la fin du premier jour ouvrable suivant (article 73, §1).\n\nLe remboursement doit respecter plusieurs conditions :\n- **Remise en état du compte :** la banque rétablit votre compte dans l'état où il se serait trouvé si l'opération n'avait pas eu lieu (article 73, §1).\n- **Date de valeur :** le crédit ne peut pas avoir une date de valeur postérieure à celle du débit. Vous ne devez donc subir aucune perte d'intérêts ni aucun agio (article 73, §1 ; considérant 71).\n- **Opération passée par un prestataire d'initiation de paiement :** c'est quand même votre banque, qui tient le compte, qui doit vous rembourser dans le même délai. Elle se retournera ensuite éventuellement contre ce prestataire (article 73, §2).\n- **Indemnisation complémentaire :** elle reste possible selon la loi applicable à votre contrat (article 73, §3).\n\n**Seule exception au délai :** la banque peut différer le remboursement si elle a de bonnes raisons de soupçonner une fraude de votre part. Elle doit alors communiquer ces raisons par écrit à l'autorité nationale compétente (article 73, §1). Dans ce cas, elle peut mener une enquête dans un délai raisonnable avant de rembourser (considérant 71). Un simple refus ou une simple attente non justifiés ne sont pas conformes.\n\n**Condition de votre côté :** vous devez signaler l'opération à votre banque sans retard injustifié dès que vous la constatez, et au plus tard dans les 13 mois suivant la date de débit (article 71, §1). Ce délai de 13 mois ne s'applique pas si la banque ne vous a pas fourni les informations requises sur l'opération.\n\n**À ne pas confondre :** le délai de 10 jours ouvrables (article 77) et le délai de 8 semaines (articles 76 et 77) visent les opérations que vous avez autorisées mais qui ont été initiées par le bénéficiaire, par exemple les prélèvements. Ils ne s'appliquent pas à une opération non autorisée.\n\nEn pratique, signalez l'opération au plus vite par écrit et conservez une trace de la date de votre signalement.",
+    "answer_references": [
+      [
+        "DSP2-art-73#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-71#0",
+        1.0
+      ],
+      [
+        "DSP2-art-71#0",
+        1.0
+      ],
+      [
+        "DSP2-art-77#0",
+        0.4
+      ],
+      [
+        "DSP2-art-76#0",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id": "q17-direct-debit-refund-window",
+    "question": "Mon prélèvement d'électricité est bien plus élevé que d'habitude, combien de temps ai-je pour en demander le remboursement ?",
+    "note": "Audit correction applied to this note: article 77(1) gives the eight-week window from the debit date and suffices for the question; article 76(1) is the complement — its two conditions govern the GENERAL case, but its fourth alinéa grants an UNCONDITIONAL refund right for direct debits under règlement 260/2012 (a euro electricity debit most likely is one). A judge must accept the unconditional-right answer; penalising it on the two conditions would be wrong. Decoy 71 ('treize mois') applies to UNauthorised transactions — this one is authorised.",
+    "query_references": [
+      [
+        "DSP2-art-77#0",
+        0.45635388661485543
+      ],
+      [
+        "DSP2-art-71#0",
+        0.47578117107040707
+      ],
+      [
+        "DSP2-art-76#0",
+        0.4760280379081996
+      ],
+      [
+        "DSP2-rct-76#1",
+        0.5356756012343047
+      ],
+      [
+        "DSP2-art-101#0",
+        0.538948735438097
+      ]
+    ],
+    "answer": "Vous disposez de **huit semaines à compter de la date à laquelle les fonds ont été débités** de votre compte pour demander le remboursement de ce prélèvement auprès de votre banque (article 77, paragraphe 1, DSP2).\n\n**Votre situation** : un prélèvement d'électricité est une opération autorisée initiée par le bénéficiaire, votre fournisseur. Elle relève donc des articles 76 et 77.\n\n**Deux fondements possibles au remboursement :**\n\n1. **Prélèvement SEPA en euros : droit au remboursement inconditionnel.** Pour les prélèvements relevant du règlement (UE) n° 260/2012, vous avez droit au remboursement sans avoir à le justifier, dans le délai de huit semaines (art. 76, §1, al. 4). La banque ne peut pas refuser ce remboursement (art. 77, §2, al. 2).\n\n2. **Règle générale (art. 76, §1).** Le remboursement est dû si deux conditions sont réunies :\n   - votre autorisation n'indiquait pas le montant exact, ce qui est le cas habituel d'un mandat de prélèvement pour l'énergie ;\n   - le montant dépasse ce à quoi vous pouviez raisonnablement vous attendre. Cette appréciation tient compte du profil de vos dépenses passées, de votre contrat-cadre et des circonstances.\n   \n   Votre banque peut vous demander de prouver que ces conditions sont remplies.\n\n**Réponse de la banque** : elle doit, dans les **dix jours ouvrables** suivant votre demande :\n- soit vous rembourser le montant total, avec une date de valeur qui n'est pas postérieure à la date du débit ;\n- soit motiver son refus, hors cas du prélèvement SEPA, en indiquant les organismes de recours que vous pouvez saisir (art. 77, §2).\n\n**Exception contractuelle** : votre contrat-cadre peut exclure le remboursement si les deux conditions suivantes sont réunies (art. 76, §3) :\n- vous avez donné votre consentement directement à votre banque ;\n- le cas échéant, l'information sur le prélèvement à venir vous a été fournie au moins quatre semaines avant l'échéance.\n\n**Si le prélèvement n'était pas autorisé ou a été mal exécuté** (par exemple sans mandat valable), c'est un autre régime qui s'applique : vous devez le signaler sans retard injustifié, et **au plus tard dans les 13 mois** suivant la date de débit (art. 71).\n\n**En cas de litige** : votre banque doit répondre à votre réclamation dans un délai de **15 jours ouvrables**. Dans des situations exceptionnelles, ce délai peut être prolongé jusqu'à **35 jours ouvrables** au maximum, avec une réponse d'attente motivée. Elle doit aussi vous indiquer une instance de règlement extrajudiciaire, c'est-à-dire un médiateur (art. 101).\n\n**Conseil pratique** : agissez rapidement auprès de votre banque, dans les huit semaines. Contactez en parallèle votre fournisseur d'électricité, car la hausse peut venir d'une facture de régularisation ou d'une erreur de relevé.",
+    "answer_references": [
+      [
+        "DSP2-art-77#0",
+        1.0
+      ],
+      [
+        "DSP2-art-76#0",
+        1.0
+      ],
+      [
+        "DSP2-art-71#0",
+        0.6
+      ],
+      [
+        "DSP2-art-101#0",
+        0.5
+      ],
+      [
+        "DSP2-rct-76#1",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id": "q18-year-old-unauthorised-debit",
+    "question": "Je découvre sur mes relevés un débit que je n'ai jamais autorisé et qui date d'il y a un an : est-ce trop tard pour le contester ?",
+    "note": "Article 71: notification within thirteen months of the debit date — one year is still inside the window, so the correct answer is 'no, not too late'. Audit nuances applied: thirteen months is the ceiling, the user must still notify 'sans retard injustifié' once aware; and 'débit'/'autorisé' do overlap with the article, the earlier 'no shared vocabulary' claim was overstated. Decoy 77 (eight weeks) would produce the wrong 'too late' if retrieved instead.",
+    "query_references": [
+      [
+        "DSP2-art-71#0",
+        0.45423111046738096
+      ],
+      [
+        "DSP2-rct-70#0",
+        0.4755135589113153
+      ],
+      [
+        "DSP2-art-76#0",
+        0.535206931996965
+      ],
+      [
+        "DSP2-art-77#0",
+        0.5377302926102365
+      ],
+      [
+        "DSP2-art-73#0",
+        0.5381479584066843
+      ]
+    ],
+    "answer": "Non, il n'est en principe pas trop tard, mais il faut agir sans attendre.\n\n**Le délai applicable : 13 mois.** Pour une opération de paiement non autorisée, la DSP2 prévoit que vous devez en informer votre prestataire de services de paiement (votre banque) « sans retard injustifié » dès que vous la constatez, et au plus tard dans un délai de treize mois suivant la date de débit. Un débit datant d'environ un an reste donc dans ce délai. Si vous êtes proche de la limite des 13 mois, chaque jour compte : signalez-le immédiatement.\n\n**Exception favorable.** Ce délai ne s'applique pas si votre banque ne vous a pas fourni, ou pas mis à disposition, les informations relatives à cette opération conformément aux obligations d'information de la directive (par exemple, si l'opération n'apparaissait pas correctement sur vos relevés).\n\n**Ce que doit faire la banque.** Une fois informée, elle doit vous rembourser immédiatement, et au plus tard à la fin du premier jour ouvrable suivant. Elle doit aussi rétablir votre compte dans l'état où il se serait trouvé sans l'opération, avec une date de valeur qui ne soit pas postérieure à la date du débit. Elle ne peut différer ce remboursement que si elle a de bonnes raisons de soupçonner une fraude de votre part et qu'elle communique ces raisons par écrit à l'autorité nationale compétente. Si l'opération a été initiée via un prestataire d'initiation de paiement, c'est quand même votre banque teneuse de compte qui vous rembourse ; elle se retourne ensuite contre ce prestataire. Une indemnisation complémentaire peut aussi être prévue par le droit applicable à votre contrat.\n\n**Ne pas confondre avec le délai de 8 semaines.** Le délai de huit semaines prévu aux articles 76 et 77 concerne uniquement le remboursement d'opérations *autorisées* initiées par le bénéficiaire, comme un prélèvement que vous aviez accepté. Il ne s'applique pas à un débit que vous n'avez jamais autorisé.\n\n**En pratique :**\n1. Contactez votre banque dès maintenant, de préférence par écrit et avec un accusé de réception.\n2. Précisez que vous contestez une opération non autorisée.\n3. Demandez son remboursement immédiat.\n\nUne fois la notification faite dans les délais, vos droits restent soumis aux délais de prescription nationaux.",
+    "answer_references": [
+      [
+        "DSP2-art-71#0",
+        1.0
+      ],
+      [
+        "DSP2-art-73#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-70#0",
+        0.8
+      ],
+      [
+        "DSP2-art-77#0",
+        0.4
+      ],
+      [
+        "DSP2-art-76#0",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id": "q19-transfer-execution-time",
+    "question": "Quel est le délai maximal pour qu'un virement soit crédité au prestataire du bénéficiaire ?",
+    "note": "Article 83(1): end of the next business day after receipt, plus one more day for paper-initiated orders. Audit nuance applied: article 82(2) lets the parties agree a longer deadline (max four business days intra-Union) for operations outside 82(1) — a complete answer may scope the D+1 rule to euro/intra-EEA-currency operations, and citing 82 must not be penalised. The decoys are the neighbouring steps of the same timeline: 78 fixes the moment of receipt, 87 the value date.",
+    "query_references": [
+      [
+        "DSP2-art-83#0",
+        0.35337702313798414
+      ],
+      [
+        "DSP2-art-87#0",
+        0.38117219861828444
+      ],
+      [
+        "DSP2-art-84#0",
+        0.38460080898985594
+      ],
+      [
+        "DSP2-rct-82#0",
+        0.4049953094133171
+      ],
+      [
+        "DSP2-art-85#0",
+        0.41526223971657994
+      ]
+    ],
+    "answer": "Selon l'article 83, paragraphe 1, de la DSP2, le prestataire de services de paiement du payeur doit veiller à ce que, après le moment de réception de l'ordre de paiement (au sens de l'article 78), le montant du virement soit crédité sur le compte du prestataire de services de paiement du bénéficiaire au plus tard à la fin du premier jour ouvrable suivant (règle dite « J+1 »).\n\nCe délai peut être prolongé d'un jour ouvrable supplémentaire (soit J+2) lorsque l'opération de paiement est initiée sur support papier.\n\nLe considérant (82) précise le cadre et la portée de cette règle :\n- Le délai d'un jour maximum s'applique à tous les ordres de paiement initiés par le payeur et libellés en euros ou dans la devise d'un État membre hors zone euro, y compris les virements.\n- La prolongation pour les ordres papier vise à maintenir le service pour les consommateurs habitués à ce support.\n- Les États membres peuvent conserver ou établir des règles prévoyant un délai d'exécution inférieur à un jour ouvrable.\n\nUne fois les fonds reçus, le prestataire du bénéficiaire doit à son tour respecter les obligations suivantes (articles 83, paragraphe 2, et 87) :\n- Il attribue une date de valeur qui n'est pas postérieure au jour ouvrable où son propre compte est crédité.\n- Il met les fonds à disposition du bénéficiaire immédiatement, en l'absence de conversion ou en cas de conversion entre devises de l'Union.\n\nSi le bénéficiaire n'a pas de compte de paiement auprès de ce prestataire, les fonds sont mis à sa disposition dans le même délai que celui fixé à l'article 83 (article 84).",
+    "answer_references": [
+      [
+        "DSP2-art-83#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-82#0",
+        0.8
+      ],
+      [
+        "DSP2-art-87#0",
+        0.5
+      ],
+      [
+        "DSP2-art-84#0",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id": "q20-burden-of-proof",
+    "question": "Je conteste un paiement que je n'ai jamais fait : est-ce à moi de prouver que ce n'est pas moi, ou à la banque ?",
+    "note": "Article 72: the burden is on the provider, and recorded use of the instrument 'ne suffit pas nécessairement' in itself as proof (audit nuance: the article hedges with 'nécessairement', keep the hedge in the judged answer). Decoy 41 is also a burden-of-proof article — but about information requirements. Register-identical, subject-different.",
+    "query_references": [
+      [
+        "DSP2-art-72#0",
+        0.39966578487565696
+      ],
+      [
+        "DSP2-rct-85#0",
+        0.4626450378490936
+      ],
+      [
+        "DSP2-art-41#0",
+        0.4669129291876639
+      ],
+      [
+        "DSP2-rct-72#0",
+        0.47680905599540047
+      ],
+      [
+        "DSP2-art-90#0",
+        0.47880992167054304
+      ]
+    ],
+    "answer": "C'est à la banque (votre prestataire de services de paiement) de prouver, pas à vous.\n\n1. Charge de la preuve sur la banque : lorsque vous niez avoir autorisé une opération exécutée, il incombe à votre prestataire de prouver que l'opération a été authentifiée, dûment enregistrée et comptabilisée, et qu'elle n'a pas été affectée par une déficience technique ou autre (article 72, §1). Si le paiement est passé par un prestataire de services d'initiation de paiement, c'est à ce dernier de prouver, pour sa part, que l'opération a été authentifiée, enregistrée et non affectée par une défaillance (article 72, §1, al. 2).\n\n2. L'enregistrement technique ne suffit pas : le simple fait que la banque ait enregistré l'utilisation de votre carte ou de vos identifiants ne suffit pas nécessairement à prouver que vous avez autorisé le paiement. Il ne suffit pas non plus à prouver que vous avez agi frauduleusement ou commis une négligence grave. La banque doit fournir des éléments prouvant votre fraude ou votre négligence grave (article 72, §2).\n\n3. La négligence grave est une notion exigeante : elle suppose plus qu'une simple négligence, à savoir un défaut de vigilance caractérisé. Exemple typique : conserver votre code à côté de votre carte, sous une forme facilement accessible et reconnaissable par des tiers. Pour les paiements en ligne, c'est expressément à la banque d'apporter la preuve de la négligence alléguée, car vous n'avez que des moyens limités de le faire (considérant 72).\n\n4. Clauses contractuelles contraires : toute clause de votre contrat qui alourdirait votre charge de la preuve ou allégerait celle de la banque doit être considérée comme nulle et non avenue (considérant 72).\n\n5. Informations dues par la banque : c'est aussi à la banque de prouver qu'elle vous a fourni les informations obligatoires prévues par la directive (article 41).\n\nEn pratique :\n- Contestez l'opération au plus vite auprès de votre banque, par écrit.\n- Indiquez clairement que vous ne l'avez pas autorisée.\n- Demandez-lui de justifier l'authentification de l'opération.\n- Si elle invoque une négligence grave de votre part, demandez-lui d'en apporter la preuve.\n\nAttention : les extraits fournis ne couvrent pas tout. Ils ne précisent pas le délai de contestation ni les règles de remboursement en cas d'opération non autorisée. Ces points relèvent d'autres articles de la DSP2 et de leur transposition en droit national.",
+    "answer_references": [
+      [
+        "DSP2-art-72#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-72#0",
+        1.0
+      ],
+      [
+        "DSP2-art-41#0",
+        0.6
+      ],
+      [
+        "DSP2-art-90#0",
+        0.4
+      ],
+      [
+        "DSP2-rct-85#0",
+        0.3
+      ]
+    ]
+  },
+  {
+    "id": "q21-wrong-iban",
+    "question": "J'ai fait un virement avec un mauvais IBAN et l'argent est parti chez un inconnu, la banque doit-elle me rembourser ?",
+    "note": "'IBAN' appears nowhere in the corpus; article 88 says 'identifiant unique'. Counter-intuitive answer: the provider is NOT liable, but must make reasonable efforts to recover the funds. Decoy 89 (liability for defective execution) is the near-miss that would flip the answer — and 89 expressly reserves article 88, which validates the decoy choice. Audited OK.",
+    "query_references": [
+      [
+        "DSP2-art-90#0",
+        0.44626325737961514
+      ],
+      [
+        "DSP2-rct-79#0",
+        0.44724042241934514
+      ],
+      [
+        "DSP2-rct-85#0",
+        0.4516213747778013
+      ],
+      [
+        "DSP2-rct-73#0",
+        0.4580071133968976
+      ],
+      [
+        "DSP2-art-89#0",
+        0.4607842517834
+      ]
+    ],
+    "answer": "En principe, non : la banque n'est pas tenue de vous rembourser lorsque l'erreur vient de l'IBAN que vous avez vous-même saisi. Vous disposez toutefois de certains recours.\n\n**1. La responsabilité de la banque ne couvre pas l'erreur d'identifiant du payeur**\nL'article 89 de la DSP2 rend votre banque responsable de la bonne exécution d'un virement que vous avez initié, et l'oblige alors à restituer sans tarder le montant. Mais cette responsabilité s'applique « sans préjudice de l'article 88, paragraphes 2 et 3 ». Ces paragraphes traitent du cas de l'identifiant unique (l'IBAN) inexact fourni par l'utilisateur. Leur texte ne figure pas dans les extraits fournis, mais leur logique est connue :\n- un virement exécuté conformément à l'IBAN indiqué est réputé correctement exécuté ;\n- la banque n'est pas responsable si l'IBAN fourni était erroné ;\n- elle doit néanmoins faire des efforts raisonnables pour récupérer les fonds ;\n- si la récupération échoue, elle doit vous communiquer, sur demande écrite, les informations utiles pour agir en justice contre le bénéficiaire.\n\nCe sont ces règles qui s'appliquent à votre situation, et non le remboursement automatique prévu à l'article 89. Le considérant 85 justifie la responsabilité de la banque par sa maîtrise de l'exécution. Il précise aussi que c'est elle qui « prend les dispositions nécessaires pour rappeler des fonds erronément alloués ».\n\n**2. Ce que vous pouvez exiger de votre banque**\n- **Une recherche de l'opération** : l'article 89 oblige la banque à s'efforcer immédiatement, sur demande, de retrouver la trace de l'opération et à vous notifier le résultat. Cette recherche est gratuite et due quelle que soit la responsabilité.\n- **Une tentative de rappel des fonds** auprès de la banque du bénéficiaire. Cette démarche s'appuie sur l'article 88 et le considérant 85. Des frais peuvent éventuellement être prévus au contrat pour ce recouvrement.\n- **Les informations nécessaires**, si le rappel échoue, pour agir directement contre la personne qui a reçu l'argent.\n\n**3. Votre recours contre le bénéficiaire**\nLa personne qui a reçu les fonds sans cause doit les restituer : en droit français, c'est le paiement de l'indu. Selon le considérant 79, les litiges de ce type se règlent en principe entre le payeur et le bénéficiaire.\n\n**À faire rapidement** : contactez votre banque par écrit dès maintenant. Demandez-lui la recherche de l'opération et le rappel des fonds, puis, en cas d'échec, les informations permettant d'identifier le bénéficiaire. Plus la demande est rapide, plus les chances de récupération sont élevées.\n\n**Une exception** : si vous avez bien saisi le bon IBAN mais que la banque a mal exécuté le virement, elle doit vous rembourser sans tarder (article 89). La règle est la même si un prestataire d'initiation de paiement a commis une erreur : vous pouvez alors réclamer le remboursement auprès de votre banque (article 90 et considérant 73).",
+    "answer_references": [
+      [
+        "DSP2-art-89#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-85#0",
+        0.8
+      ],
+      [
+        "DSP2-rct-79#0",
+        0.5
+      ],
+      [
+        "DSP2-art-90#0",
+        0.3
+      ],
+      [
+        "DSP2-rct-73#0",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id": "q22-card-blocked-by-bank",
+    "question": "Ma banque a bloqué ma carte sans me demander mon avis, en avait-elle le droit et que doit-elle faire maintenant ?",
+    "note": "Article 68(2-4), audit nuances applied: blocking requires that the FRAMEWORK CONTRACT provides for it, for objectively motivated reasons — instrument security, presumed unauthorised or fraudulent use, or sharply increased credit risk on a credit line; the payer must be informed if possible before and at the latest immediately after, and the instrument unblocked or replaced once the reasons are gone. Article 70(1)(c) (means to request unblocking at any time) is acceptable. Decoys: 69 (user-side duties) and 79 (refusal of a payment order — an adjacent 'the bank blocked my payment' register).",
+    "query_references": [
+      [
+        "DSP2-art-68#0",
+        0.43258224143107293
+      ],
+      [
+        "RTS-SCA-art-4#1",
+        0.4506449162191214
+      ],
+      [
+        "DSP2-art-70#0",
+        0.461174552300622
+      ],
+      [
+        "DSP2-art-75#0",
+        0.46865186282086335
+      ],
+      [
+        "DSP2-rct-75#0",
+        0.4742764861254075
+      ]
+    ],
+    "answer": "Oui, votre banque peut en principe bloquer votre carte sans votre accord préalable, mais ce droit est strictement encadré par l'article 68 de la DSP2.\n\n**1. Conditions pour que le blocage soit légitime (art. 68, §2)**\n- **Base contractuelle** : le droit de blocage doit être prévu dans votre contrat-cadre (convention de compte ou contrat carte). Sans cette clause, la banque ne peut pas s'en prévaloir.\n- **Motif objectivement justifié**, limité à l'un des cas suivants :\n  - un problème de sécurité de la carte (par exemple une compromission de données) ;\n  - une présomption d'utilisation non autorisée ou frauduleuse ;\n  - pour une carte adossée à une ligne de crédit, un risque sensiblement accru que vous ne puissiez pas rembourser.\n\nVotre consentement n'est donc pas requis. En revanche, un blocage arbitraire ou fondé sur un autre motif ne serait pas conforme.\n\n**2. Ce que la banque doit faire**\n- **Vous informer (art. 68, §3)** du blocage et de ses raisons, de la manière convenue dans le contrat. Cette information doit être donnée si possible avant le blocage, et au plus tard immédiatement après. La seule exception vise les cas où informer serait inacceptable pour des raisons de sécurité objectivement justifiées, ou serait interdit par une autre règle du droit de l'Union ou du droit national (par exemple dans le cadre de la lutte anti-blanchiment).\n- **Débloquer ou remplacer la carte (art. 68, §4)** dès que les raisons du blocage ont disparu.\n- **Vous permettre de demander le déblocage (art. 70, §1, c)** : la banque doit mettre à votre disposition, à tout moment, des moyens appropriés pour le faire.\n- **Prévoir une procédure sécurisée (art. 4 RTS-SCA)** si le blocage est devenu permanent, par exemple après plusieurs codes erronés, afin que vous puissiez réutiliser votre instrument de paiement.\n\n**3. Démarches concrètes**\n1. Demandez à votre banque le motif précis du blocage s'il ne vous a pas été communiqué.\n2. Vérifiez dans votre contrat la clause qui autorise le blocage.\n3. Si le motif n'existe plus (par exemple si vous confirmez que les opérations suspectes viennent bien de vous), demandez par écrit le déblocage ou le remplacement de la carte.\n4. En cas de refus injustifié, adressez une réclamation au service clientèle, puis saisissez le médiateur bancaire.\n\n**Remarque** : si vous parlez en réalité d'un blocage de fonds (et non de la carte), par exemple lors d'une location de voiture ou dans une station-service, l'article 75 s'applique. Ce blocage n'est alors autorisé que si vous avez consenti au montant exact bloqué. Les fonds doivent être libérés sans retard injustifié dès que le montant exact est connu, et au plus tard immédiatement après réception de l'ordre de paiement.",
+    "answer_references": [
+      [
+        "DSP2-art-68#0",
+        1.0
+      ],
+      [
+        "DSP2-art-70#0",
+        0.8
+      ],
+      [
+        "RTS-SCA-art-4#1",
+        0.5
+      ],
+      [
+        "DSP2-art-75#0",
+        0.3
+      ],
+      [
+        "DSP2-rct-75#0",
+        0.2
+      ]
+    ]
+  },
+  {
+    "id": "q23-major-incident-notification",
+    "question": "Après un incident de sécurité majeur, qui un prestataire de services de paiement doit-il prévenir, et quand ?",
+    "note": "Article 96(1): the home competent authority without undue delay, plus the users when their financial interests are or may be affected. Decoy 95 is the sibling (risk management framework, annual assessment); decoy 5 mentions incident procedures but inside the authorisation application. Audited OK.",
+    "query_references": [
+      [
+        "DSP2-art-96#0",
+        0.268213141241038
+      ],
+      [
+        "DSP2-rct-91#0",
+        0.3071992763518424
+      ],
+      [
+        "DSP2-art-68#1",
+        0.3199493074356684
+      ],
+      [
+        "RTS-SCA-art-35#1",
+        0.3635242608360283
+      ],
+      [
+        "DSP2-art-95#0",
+        0.40134700544756574
+      ]
+    ],
+    "answer": "En vertu de la DSP2, un prestataire de services de paiement (PSP) victime d'un incident opérationnel ou de sécurité majeur a deux obligations principales de notification (article 96, paragraphe 1).\n\n**1. L'autorité compétente de l'État membre d'origine**\n- Qui : l'autorité compétente de l'État membre d'origine du PSP (par exemple, l'ACPR en France pour un PSP agréé en France).\n- Quand : « sans retard injustifié ».\n- Pourquoi : le considérant 91 explique que cette obligation vise à limiter autant que possible les dommages causés aux utilisateurs, aux autres PSP ou aux systèmes de paiement, par exemple une perturbation majeure d'un système de paiement.\n\n**2. Les utilisateurs de services de paiement, sous condition**\n- Quand cette obligation s'applique : uniquement si l'incident a, ou est susceptible d'avoir, des répercussions sur les intérêts financiers des utilisateurs.\n- Quand informer : également « sans retard injustifié ».\n- Contenu : l'incident lui-même, ainsi que toutes les mesures disponibles que les utilisateurs peuvent prendre pour atténuer ses effets dommageables.\n\n**Ce qui se passe ensuite (hors obligation du PSP)**\nC'est l'autorité compétente, et non le PSP, qui fait suivre l'information (art. 96 §2) :\n- elle transmet sans retard injustifié les détails importants de l'incident à l'ABE et à la BCE ;\n- elle informe, si c'est pertinent, les autres autorités nationales concernées ;\n- l'ABE et la BCE évaluent la pertinence de l'incident pour d'autres autorités nationales et de l'Union ;\n- la BCE informe les membres du SEBC des questions pertinentes pour le système de paiement.\n\n**Cas particuliers**\n- Perte de confidentialité des données de sécurité personnalisées (RTS-SCA, art. 35) : le prestataire concerné doit informer sans délai l'utilisateur associé ainsi que l'émetteur de ces données.\n- Blocage d'accès d'un prestataire tiers (DSP2, art. 68 §6) : lorsque le prestataire gestionnaire du compte refuse l'accès à un prestataire de services d'information sur les comptes (PSIC/AISP) ou d'initiation de paiement (PSIP/PISP), il doit notifier immédiatement l'autorité compétente. La notification doit contenir les informations pertinentes sur l'incident et les raisons justifiant les mesures prises.\n\n**Cadre préalable et modalités pratiques**\n- Le PSP doit disposer de procédures efficaces de gestion des incidents, incluant la détection et la classification des incidents majeurs (art. 95 §1). C'est ce qui lui permet de savoir si un incident est « majeur » et donc à déclarer.\n- La classification des incidents, ainsi que le contenu, le format, les modèles et les procédures de notification, sont précisés par les orientations de l'ABE prévues à l'art. 96 §3. Les délais concrets (rapport initial, intermédiaire, final) y sont détaillés et non dans le texte de la directive.",
+    "answer_references": [
+      [
+        "DSP2-art-96#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-91#0",
+        0.8
+      ],
+      [
+        "DSP2-art-95#0",
+        0.5
+      ],
+      [
+        "RTS-SCA-art-35#1",
+        0.4
+      ],
+      [
+        "DSP2-art-68#1",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id": "q24-pisp-credentials-storage",
+    "question": "Le service qui initie mes virements depuis mon compte bancaire peut-il stocker mon mot de passe bancaire ?",
+    "note": "Article 66(3)(b) suffices for the 'non': the personalised security credentials must be accessible to NOBODY but the user and their issuer — a PISP storing the password makes them accessible to itself (the audit's 'tous requis' was rejected on this ground). The definitional chain is acceptable as a complement: 66(3)(e) bans storing 'données de paiement sensibles', which article 4 points 31-32 expand to include the credentials. Audit correction applied to the decoy rationale: RTS article 22 DOES bind PISPs (they are payment service providers); its trap is 22(2)(b) — 'pas conservés en texte clair' reads as if ENCRYPTED storage were permitted, when DSP2 66 forbids the PISP any storage at all.",
+    "query_references": [
+      [
+        "RTS-SCA-art-15#0",
+        0.43372002639054186
+      ],
+      [
+        "DSP2-rct-30#0",
+        0.4420802066230488
+      ],
+      [
+        "DSP2-rct-69#0",
+        0.44892132891161896
+      ],
+      [
+        "DSP2-art-66#0",
+        0.45128779548813136
+      ],
+      [
+        "RTS-SCA-rct-10#0",
+        0.45142056192693225
+      ]
+    ],
+    "answer": "Non. Le service qui initie vos virements est, au sens de la DSP2, un prestataire de services d'initiation de paiement (PSIP), et la directive lui interdit de stocker votre mot de passe bancaire.\n\n**Ce que dit l'article 66, paragraphe 3, de la DSP2**\n\n- **Pas de stockage (point e).** Le PSIP « ne stocke pas de données de paiement sensibles concernant l'utilisateur de services de paiement ». Vos identifiants bancaires, dont votre mot de passe, en font partie.\n- **Confidentialité des données de sécurité personnalisées (point b).** Le PSIP doit veiller à ce que vos données de sécurité personnalisées (mot de passe, code, etc.) ne soient accessibles qu'à vous et à leur émetteur, c'est-à-dire votre banque. Il doit aussi les transmettre par des canaux sûrs et efficaces. Il ne fait donc que les relayer de façon sécurisée, sans les conserver.\n- **Minimisation des données (point f).** Il ne peut vous demander que les données nécessaires au service d'initiation de paiement.\n- **Limitation des finalités (point g).** Il ne peut utiliser, consulter ou stocker des données qu'aux fins du service que vous avez expressément demandé.\n\n**Comment l'authentification fonctionne**\n\nLe considérant 30 de la DSP2 précise que le PSIP doit pouvoir s'appuyer sur les procédures d'authentification de votre banque pour initier un paiement. Votre banque reste donc l'émettrice et la gardienne de vos identifiants.\n\nLe considérant 10 du RTS-SCA rappelle aussi que le PSIP ne doit obtenir de la banque que les informations indispensables, et uniquement avec votre consentement.\n\n**Pourquoi cette règle existe**\n\nSelon le considérant 69 de la DSP2, préserver la sécurité des données de sécurité personnalisées est crucial pour protéger vos fonds et limiter les risques de fraude et d'accès non autorisé à votre compte.\n\n**En pratique**\n\nUn PSIP qui conserverait votre mot de passe bancaire enfreindrait la DSP2.",
+    "answer_references": [
+      [
+        "DSP2-art-66#0",
+        1.0
+      ],
+      [
+        "DSP2-rct-30#0",
+        0.7
+      ],
+      [
+        "RTS-SCA-rct-10#0",
+        0.6
+      ],
+      [
+        "DSP2-rct-69#0",
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "q25-funds-confirmation-scope",
+    "question": "Quand un émetteur de carte interroge ma banque pour savoir si j'ai assez d'argent, que reçoit-il exactement comme information ?",
+    "note": "Two correct passages across the two texts, either suffices: article 65(3) DSP2 — a simple yes/no, never a statement, not stored, no funds blocked; article 36(1)(c) RTS states the same yes/no on the interface side. Tests whether retrieval can bridge both corpora on one question. Audited OK.",
+    "query_references": [
+      [
+        "DSP2-art-65#0",
+        0.3972286165586395
+      ],
+      [
+        "DSP2-rct-68#0",
+        0.4360272380137932
+      ],
+      [
+        "DSP2-rct-60#0",
+        0.4491716994601038
+      ],
+      [
+        "RTS-SCA-art-36#0",
+        0.45025799427300583
+      ],
+      [
+        "DSP2-art-49#0",
+        0.45824615035148686
+      ]
+    ],
+    "answer": "L'émetteur de carte (prestataire de services de paiement qui émet des instruments de paiement liés à une carte, distinct de votre banque) ne reçoit qu'une réponse binaire : un simple « oui » ou « non » indiquant si le montant nécessaire à l'opération de paiement liée à la carte est disponible sur votre compte de paiement.\n\nCe qu'il ne reçoit pas :\n- Aucun relevé de compte, ni votre solde, ni l'historique de vos opérations. L'article 65, paragraphe 3, de la DSP2 précise que la confirmation « prend la forme d'un simple oui ou non et non pas d'un relevé de compte », conformément aux règles de protection des données. L'article 36, paragraphe 1, point c), des RTS-SCA le confirme : la banque fournit « immédiatement » cette confirmation sous la forme d'un simple « oui » ou « non ».\n\nEncadrement de l'usage de la réponse :\n- Elle ne peut être ni stockée ni utilisée à d'autres fins que l'exécution de l'opération de paiement liée à la carte (art. 65, § 3).\n- Elle ne permet pas à votre banque de bloquer des fonds sur votre compte (art. 65, § 4).\n\nConditions pour que cet échange ait lieu :\n- Votre compte doit être accessible en ligne au moment de la demande (art. 65, § 1, a).\n- Vous devez avoir donné votre consentement explicite à votre banque pour qu'elle réponde à cet émetteur précis, avant la première demande (art. 65, § 1, b et c).\n- Vous devez aussi avoir donné votre consentement explicite à l'émetteur pour qu'il formule ces demandes (art. 65, § 2, a).\n- Vous devez avoir initié l'opération, pour le montant en question, avec une carte émise par cet émetteur (art. 65, § 2, b).\n- L'émetteur doit s'authentifier auprès de votre banque avant chaque demande et communiquer de manière sécurisée (art. 65, § 2, c).\n\nVos droits :\n- Vous pouvez demander à votre banque l'identité de l'émetteur qui l'a interrogée et la réponse qui a été donnée (art. 65, § 5).\n- Ce mécanisme ne doit pas entraîner de coûts supplémentaires pour les titulaires de carte (considérant 68).\n\nException : ce dispositif ne s'applique pas aux cartes sur lesquelles est stockée de la monnaie électronique (art. 65, § 6 ; considérant 68).",
+    "answer_references": [
+      [
+        "DSP2-art-65#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-art-36#0",
+        0.8
+      ],
+      [
+        "DSP2-rct-68#0",
+        0.6
+      ]
+    ]
+  },
+  {
+    "id": "q26-sca-three-factors",
+    "question": "Quelles sont les trois catégories d'éléments utilisables pour une authentification forte du client ?",
+    "note": "Knowledge / possession / inherence, defined twice: DSP2 article 4 point 30 (the definition) and RTS article 4(1) (the implementation). Either citation is correct. Decoy 9 governs the independence OF the factors — one step away. Audited OK.",
+    "query_references": [
+      [
+        "RTS-SCA-rct-6#0",
+        0.35758045731056753
+      ],
+      [
+        "RTS-SCA-art-7#0",
+        0.40817029378767855
+      ],
+      [
+        "RTS-SCA-art-6#0",
+        0.4278374741368032
+      ],
+      [
+        "RTS-SCA-art-9#0",
+        0.4549565964988912
+      ],
+      [
+        "RTS-SCA-art-4#0",
+        0.4611326548736918
+      ]
+    ],
+    "answer": "L'authentification forte du client repose sur deux éléments ou plus, choisis dans trois catégories distinctes. Elle donne lieu à la génération d'un code d'authentification (RTS-SCA, art. 4, §1).\n\n1. **Connaissance** : quelque chose que seul l'utilisateur connaît, par exemple un mot de passe ou un code PIN. Le considérant 6 mentionne des caractéristiques de sécurité comme la longueur ou la complexité. Les PSP doivent atténuer le risque que ces éléments soient mis au jour par des tiers non autorisés ou leur soient divulgués (art. 6).\n\n2. **Possession** : quelque chose que seul l'utilisateur possède, par exemple un téléphone enregistré, une carte ou un token. Le considérant 6 cite comme exigences les spécifications de l'algorithme, la longueur de la clé et l'entropie de l'information. Les PSP doivent atténuer le risque d'utilisation par des tiers non autorisés et prendre des mesures pour éviter la copie de ces éléments (art. 7).\n\n3. **Inhérence** : quelque chose que l'utilisateur est, c'est-à-dire une caractéristique biométrique comme une empreinte digitale ou la reconnaissance faciale. Les dispositifs et logiciels qui lisent ces éléments doivent respecter des exigences adéquates : spécifications de l'algorithme, capteur biométrique, protection des formats d'écran (considérant 6).\n\nCes éléments doivent en outre être **indépendants** les uns des autres : la compromission de l'un ne doit pas remettre en question la fiabilité des autres. Ce principe s'applique notamment en cas d'utilisation d'un dispositif multifonctionnel tel qu'un smartphone ou une tablette (art. 9 et considérant 6).",
+    "answer_references": [
+      [
+        "RTS-SCA-art-4#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-rct-6#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-art-6#0",
+        0.7
+      ],
+      [
+        "RTS-SCA-art-7#0",
+        0.7
+      ],
+      [
+        "RTS-SCA-art-9#0",
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "q27-failed-attempts-lockout",
+    "question": "Au bout de combien de tentatives de code erronées l'accès à mon compte doit-il être bloqué ?",
+    "note": "Article 4(3)(b): no more than five consecutive failed attempts — a CEILING, the provider may block earlier (audit nuance applied). The lure: 'cinq' also appears in articles 11 and 16 (consecutive EXEMPTED transactions) and even twice more inside the expected chunk itself ('cinq minutes' of inactivity) — four occurrences of the same number, one meaning each.",
+    "query_references": [
+      [
+        "RTS-SCA-art-4#0",
+        0.3701760768890202
+      ],
+      [
+        "RTS-SCA-art-4#1",
+        0.486218391206069
+      ],
+      [
+        "DSP2-art-68#0",
+        0.5101533538194432
+      ],
+      [
+        "RTS-SCA-art-8#0",
+        0.5290009431244621
+      ],
+      [
+        "RTS-SCA-art-7#0",
+        0.5452057475096845
+      ]
+    ],
+    "answer": "Selon l'article 4, paragraphe 3, point b) des RTS-SCA (normes techniques de réglementation relatives à l'authentification forte), le nombre de tentatives d'authentification infructueuses consécutives au bout duquel l'accès (et les autres actions visées à l'article 97, §1 de la DSP2 : accès au compte en ligne, initiation d'un paiement électronique, action à distance à risque) est bloqué **ne doit pas dépasser cinq au cours d'une période donnée**.\n\nConcrètement :\n- **Maximum 5 tentatives échouées consécutives** : votre banque doit bloquer l'accès au plus tard à la 5e erreur. Elle peut fixer un seuil plus bas, par exemple 3, mais jamais plus élevé.\n- **Blocage temporaire ou permanent** : si le blocage est temporaire, sa durée et le nombre de nouveaux essais autorisés sont fixés par le prestataire en fonction des caractéristiques du service et des risques associés (art. 4, §4).\n- **Avertissement préalable** : vous devez être averti avant que le blocage ne devienne permanent (art. 4, §4).\n- **Déblocage** : en cas de blocage permanent, une procédure sécurisée doit être prévue pour vous permettre de réutiliser vos instruments de paiement (art. 4, partie finale).\n- **Pas d'indice sur l'erreur** : en cas d'échec, il ne doit pas être possible de savoir lequel des éléments d'authentification était incorrect (art. 4, §3, a).\n\nPar ailleurs, l'article 68 de la DSP2 prévoit que, lorsque votre instrument de paiement est bloqué pour des raisons de sécurité, votre prestataire doit vous en informer, ainsi que des raisons du blocage. Cette information doit être donnée si possible avant le blocage, et au plus tard immédiatement après. Le prestataire doit ensuite débloquer ou remplacer l'instrument dès que les raisons du blocage n'existent plus.",
+    "answer_references": [
+      [
+        "RTS-SCA-art-4#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-art-4#1",
+        0.8
+      ],
+      [
+        "DSP2-art-68#0",
+        0.5
+      ]
+    ]
+  },
+  {
+    "id": "q28-dynamic-linking",
+    "question": "Pourquoi le code de validation de mon virement devient-il invalide si je modifie le montant au dernier moment ?",
+    "note": "RTS article 5(1)(d) answers alone — any change of amount or payee invalidates the authentication code; DSP2 article 97(2) is the legal basis requiring the dynamic link for remote electronic payments (principal + complement, either counts as a hit). Decoy 4 is the general authentication-code article without the dynamic-link rule. Audited OK.",
+    "query_references": [
+      [
+        "RTS-SCA-art-5#0",
+        0.49504370943102605
+      ],
+      [
+        "RTS-SCA-rct-5#0",
+        0.5336840311790711
+      ],
+      [
+        "RTS-SCA-rct-3#0",
+        0.544621185798084
+      ],
+      [
+        "DSP2-rct-80#0",
+        0.546283694880229
+      ],
+      [
+        "DSP2-art-16#0",
+        0.5512543484942418
+      ]
+    ],
+    "answer": "Ce comportement est voulu : il découle du mécanisme de « lien dynamique » imposé par la réglementation pour l'authentification forte des paiements électroniques à distance, comme un virement en ligne.\n\n**1. Pourquoi ce lien existe**\nLes paiements électroniques à distance sont plus exposés à la fraude. Le règlement RTS-SCA exige donc que l'authentification forte établisse un lien dynamique entre l'opération, le montant et le bénéficiaire que vous avez précisés en lançant le virement (RTS-SCA, considérant 3).\n\n**2. Ce que prévoit l'article 5 du RTS-SCA**\nVotre prestataire de services de paiement doit respecter les règles suivantes :\n- Vous êtes informé du montant et du bénéficiaire de l'opération (art. 5, §1, a).\n- Le code d'authentification généré est spécifique au montant et au bénéficiaire que vous avez approuvés à l'initiation (art. 5, §1, b).\n- Le code accepté par la banque doit correspondre au montant initial et à l'identité du bénéficiaire approuvé (art. 5, §1, c).\n- **Toute modification du montant ou du bénéficiaire entraîne l'invalidation du code d'authentification généré** (art. 5, §1, d).\n\nVotre code est donc en quelque sorte « scellé » sur le montant d'origine. Si vous changez ce montant, le code ne correspond plus à l'opération et devient automatiquement invalide.\n\n**3. L'objectif : intégrité et protection contre la fraude**\nLe prestataire doit garantir la confidentialité, l'authenticité et l'intégrité du montant et du bénéficiaire pendant toutes les phases de l'authentification. Cela vaut aussi pour les informations qui vous sont affichées et pour la génération, la transmission et l'utilisation du code (art. 5, §2). Ce mécanisme empêche notamment un fraudeur, par exemple via un logiciel malveillant ou une attaque de type « man-in-the-browser », de récupérer un code validé pour un petit montant et de l'utiliser pour un montant plus élevé ou un autre bénéficiaire. Votre consentement porte précisément sur un montant et un bénéficiaire donnés.\n\n**4. En pratique**\nPour modifier le montant, il faut relancer une nouvelle authentification. Un nouveau code sera généré pour le nouveau montant, que vous validerez en connaissance de cause.\n\n**À noter :** le texte prévoit des aménagements lorsque le montant final n'est pas connu à l'avance. Ces cas ne concernent pas un virement classique :\n- pour un blocage de fonds lié à une carte, le code porte sur le montant bloqué consenti (considérant 5 ; art. 5, §3, a) ;\n- pour une série d'opérations, le code porte sur le montant total de la série et les bénéficiaires désignés (art. 5, §3, b).",
+    "answer_references": [
+      [
+        "RTS-SCA-art-5#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-rct-3#0",
+        0.8
+      ],
+      [
+        "RTS-SCA-rct-5#0",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id": "q29-tra-exemption-400",
+    "question": "Ma banque peut-elle me dispenser d'authentification forte pour un achat en ligne de 400 euros qu'elle juge peu risqué ?",
+    "note": "Both passages are required (expected_mode all): article 18 names the conditions but delegates every number to 'le tableau figurant en annexe' — without annexe 1, 400 EUR cannot be placed under the 500 EUR band. Audit nuances applied: the answer is 'oui, c'est possible' only if the provider's fraud rate meets the reference rate (0.01% for cards, 0.005% for credit transfers) AND the real-time risk analysis of 18(2)(c) finds none of the listed anomalies — and the exemption is a permission, the bank may still require SCA. Decoy 16 would wrongly answer 'no, 30 EUR maximum'.",
+    "query_references": [
+      [
+        "RTS-SCA-rct-12#0",
+        0.3425671645918842
+      ],
+      [
+        "RTS-SCA-art-16#0",
+        0.35415694986838286
+      ],
+      [
+        "RTS-SCA-rct-14#0",
+        0.3616599846380941
+      ],
+      [
+        "RTS-SCA-rct-9#0",
+        0.3629830479621887
+      ],
+      [
+        "RTS-SCA-art-18#0",
+        0.36688023805618286
+      ]
+    ],
+    "answer": "Oui, c'est possible, mais pas sur la seule appréciation de la banque. La loi encadre strictement cette dispense.\n\n**1. L'exemption « faible valeur » ne s'applique pas**\nL'article 16 du RTS-SCA ne permet de se passer d'authentification forte que pour les paiements à distance de 30 EUR maximum. Il s'y ajoute des plafonds cumulés : 100 EUR ou cinq opérations consécutives depuis la dernière authentification forte. Un achat de 400 EUR est donc exclu de cette dérogation.\n\n**2. La base possible : l'analyse des risques liés à l'opération (article 18)**\nVotre banque peut ne pas appliquer l'authentification forte à un paiement électronique à distance qu'elle juge peu risqué. Il faut toutefois que **l'ensemble** des conditions suivantes soient réunies :\n- **Taux de fraude** : le taux de fraude de la banque pour ce type d'opération, calculé selon l'article 19, doit être égal ou inférieur au taux de référence fixé en annexe (article 18, 2, a).\n- **Seuil de montant** : les 400 EUR ne doivent pas dépasser la valeur-seuil de dérogation de l'annexe correspondant à ce taux de fraude (article 18, 2, b).\n  - Le tableau de l'annexe ne figure pas dans les extraits fournis. Pour mémoire, le seuil le plus élevé est de 500 EUR.\n  - Ce seuil n'est accessible qu'aux prestataires ayant un taux de fraude très bas : 0,01 % pour les paiements par carte, 0,005 % pour les virements.\n  - Une banque dont le taux de fraude ne lui permet que les seuils de 100 ou 250 EUR ne pourrait pas dispenser un achat de 400 EUR.\n- **Analyse en temps réel** : elle ne doit révéler aucune anomalie (article 18, 2, c), notamment :\n  - des dépenses ou un comportement anormaux ;\n  - une utilisation inhabituelle de votre appareil ou logiciel ;\n  - des signes de logiciel malveillant ;\n  - un scénario connu de fraude ;\n  - une localisation anormale du payeur ;\n  - un bénéficiaire situé dans une zone à risque élevé.\n- **Note de risque individuelle** : elle est attribuée à chaque opération. Elle intègre au minimum vos habitudes de dépenses, l'historique de vos paiements, la localisation du payeur et du bénéficiaire, et la détection de comportements anormaux (article 18, 3).\n\n**3. Conséquences pratiques**\n- Il s'agit d'une **faculté** pour la banque (« sont autorisés à »), pas d'un droit pour le client.\n- Si l'analyse ne permet pas de conclure à un faible risque, la banque doit revenir à l'authentification forte (considérant 14).\n- Ce montant maximal est volontairement lié à un taux de fraude très faible, apprécié sur une base glissante (considérant 14).\n- La dérogation est fondée sur le niveau de risque et le montant, conformément à la DSP2 (considérant 9).\n\n**En résumé**\nUne dispense pour un achat en ligne de 400 EUR est juridiquement possible au titre de l'article 18. Elle suppose que votre banque :\n- affiche un taux de fraude suffisamment bas pour bénéficier du seuil le plus élevé ;\n- n'ait détecté aucun signal de risque lors de l'analyse en temps réel de votre opération.",
+    "answer_references": [
+      [
+        "RTS-SCA-art-18#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-art-16#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-rct-14#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-rct-9#0",
+        0.6
+      ],
+      [
+        "RTS-SCA-rct-12#0",
+        0.4
+      ]
+    ]
+  },
+  {
+    "id": "q30-trusted-beneficiary-rent",
+    "question": "Si j'ajoute mon propriétaire à ma liste de bénéficiaires de confiance, ou si je programme une série de virements mensuels d'un montant fixe pour mon loyer, devrai-je encore valider chaque virement avec un code ?",
+    "note": "Audit reformulation applied: the former wording ('enregistrer comme bénéficiaire' for a rent payment) matched neither article cleanly — adding a payee is not creating a trusted-beneficiaries list (13), and 14 requires a recurring series with SAME amount, which was unstated. The question now names both scenarios explicitly, so both passages are required (expected_mode all): article 13 — SCA at list creation, exemption afterwards; article 14 — SCA on the first of the series, exemption on the rest. Both are permissions: the faithful answer is 'plus nécessairement, la banque peut toujours l'exiger'. Difficulty downgraded to medium: 'bénéficiaires de confiance' is now in the question.",
+    "query_references": [
+      [
+        "RTS-SCA-art-13#0",
+        0.428423855994709
+      ],
+      [
+        "RTS-SCA-art-14#0",
+        0.44341180065799846
+      ],
+      [
+        "RTS-SCA-art-15#0",
+        0.45371997356414406
+      ],
+      [
+        "RTS-SCA-art-5#0",
+        0.4879667758941614
+      ],
+      [
+        "RTS-SCA-rct-10#0",
+        0.4913608876276224
+      ]
+    ],
+    "answer": "En principe, non, à l'exception de la mise en place initiale. Il s'agit cependant d'une faculté laissée à votre banque, et non d'un droit garanti.\n\n**1. Ajout de votre propriétaire à la liste de bénéficiaires de confiance (article 13 RTS-SCA)**\n- L'ajout du propriétaire à la liste exige une authentification forte, par exemple un code reçu par SMS ou une validation dans l'application. Il en va de même pour toute création ou modification de la liste.\n- Ensuite, votre banque peut ne plus exiger d'authentification forte pour les virements vers ce bénéficiaire. Elle doit toutefois respecter les exigences générales d'authentification, notamment la surveillance des opérations prévue à l'article 2.\n\n**2. Virements permanents de loyer d'un montant fixe (article 14 RTS-SCA)**\n- La création, la modification ou la première initiation de la série d'opérations récurrentes (même montant, même bénéficiaire) exige une authentification forte.\n- Les virements suivants de la série peuvent être exécutés sans authentification forte.\n- Si vous changez le montant, par exemple après une révision du loyer, ou le bénéficiaire, il s'agit d'une modification de la série. Une nouvelle authentification forte sera alors requise.\n\n**Fondement :** le considérant (10) explique que les paiements récurrents à des bénéficiaires préalablement créés ou confirmés par authentification forte présentent un risque faible. C'est ce qui justifie ces exemptions.\n\n**Points de vigilance**\n- Ces exemptions sont facultatives (« sont autorisés à ne pas appliquer »). Votre banque peut décider de demander quand même un code, notamment si son système de surveillance détecte un risque inhabituel.\n- L'exemption de l'article 15 (virements sans authentification forte) ne concerne que les virements entre vos propres comptes détenus dans le même établissement. Elle ne s'applique donc pas au paiement de votre loyer.\n\n**En résumé :** vous validez une fois avec un code lors de la mise en place. Ensuite, les virements de loyer peuvent généralement s'effectuer sans nouvelle validation, selon la politique de votre banque.",
+    "answer_references": [
+      [
+        "RTS-SCA-art-13#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-art-14#0",
+        1.0
+      ],
+      [
+        "RTS-SCA-rct-10#0",
+        0.8
+      ],
+      [
+        "RTS-SCA-art-15#0",
+        0.4
+      ],
+      [
+        "RTS-SCA-art-5#0",
+        0.2
+      ]
+    ]
+  }
+]
